@@ -1,0 +1,2323 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psych board review</title>
+<meta name="claude:search" content="A psychiatry board study page covering diseases, drugs and core concepts. It has flashcards, multiple choice questions and a game where you type the name of a disease or drug as clues appear.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4f8;--card:#fff;--ink:#202338;--line:#c4c8da;--acc:#4f3f8f;--on:#fff;--fs:19px;font-size:var(--fs);box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#181a26;--card:#222536;--ink:#e6e7f0;--line:#454a66;--acc:#bfb0f5;--on:#1a1430}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#181a26;--card:#222536;--ink:#e6e7f0;--line:#454a66;--acc:#bfb0f5;--on:#1a1430}
+body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{max-width:38rem;margin:auto;padding:16px}h1{font-size:1.5rem}h2{font-size:1.35rem;margin-top:0;color:var(--acc)}h3{font-size:1.1rem}
+ul{padding-left:1.2rem}li{margin:.7rem 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+input{flex:1;min-width:10rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}.ok{background:#1f6f50;color:#fff}.bad{background:#8a3048;color:#fff}
+button,input{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.85)}
+.card{touch-action:pan-y;overflow-wrap:anywhere}
+.flash{min-height:14rem;cursor:pointer}
+@media(pointer:coarse){#view .row button{flex:1 1 8rem}}
+</style></head><body><main>
+<h1>Psych board review</h1>
+<input id="find" type="search" placeholder="Search diseases, drugs, concepts" aria-label="Search" autocomplete="off" autocorrect="off" style="width:100%;box-sizing:border-box"><div id="hits"></div>
+<div class="row" id="mode"></div><div class="row" id="cat"></div><div id="view" aria-live="polite"></div>
+</main>
+<script>
+const load=s=>s.trim().split('\n\n').map(b=>b.split('\n'));
+const DATA={Diseases:load(`
+ADHD
+Lasting inattention and/or hyperactivity-impulsivity
+Usually presents at ages 3-13; more in males; often familial
+Inattention: short attention span, careless mistakes, trouble following instructions or finishing, forgetful, distractible
+Hyperactivity: fidgets, leaves seat, runs around, cannot play quietly, talks excessively, cannot wait turn, interrupts
+Impairment for ≥6 months in ≥2 settings (home, school)
+Under 17: ≥6 symptoms; 17 and older: ≥5
+Symptoms present before age 12
+Rule out substance use, lead toxicity, hearing or vision loss, thyroid disease, sleep disorders, absence seizures
+Ages 4-5: behavior therapy first; add medication if no improvement
+Age 6+: medication plus behavior therapy; CNS stimulants first line
+Diet stays regular; sugar and additives are not considered causes
+
+Autism spectrum disorder
+Two domains: social interaction/communication deficits, and restricted repetitive behaviors
+More common in males; severity rated by support needed in each domain
+DSM-5 does not separate the pervasive developmental disorders
+Low social interest and empathy, cannot form relationships or read cues, poor eye contact, impaired language
+Language development best predicts prognosis
+Fixed interests, inflexibility, hand flapping, altered response to sensory input
+Impairs function; present early, typically before age 3
+Exclude intellectual disability, hearing loss (audiometry), selective mutism, Rett, fragile X
+Think of Rett, tuberous sclerosis, fragile X
+Intensive special education, applied behavior analysis, family support and counseling
+Symptom meds: stimulants or alpha-2 agonists (ADHD), neuroleptics (aggression, mood lability), SSRIs (stereotypy, anxiety, mood)
+
+Rett syndrome
+X-linked, mostly females
+Normal development, then marked physical and psychomotor regression at about 6 months
+Classic hand wringing
+
+Fragile X syndrome
+X-linked dominant; FMR1 hypermethylation
+Most common inherited cause of intellectual disability and autism
+Large testes, long face, prominent jaw and forehead, high arched palate, large everted ears
+Lax connective tissue and/or mitral valve prolapse
+
+Oppositional defiant disorder
+Negative, defiant, hostile behavior toward authority (temper, arguing) for ≥6 months
+May progress to conduct disorder
+Disruptive disorders: more in males and with abuse history; comorbid PTSD, depression, substance use, somatic and personality disorders
+Psychotherapy is first line
+
+Conduct disorder
+Repeatedly violates others' rights or age norms for ≥1 year, under age 18
+Aggressive: rape, robbery, animal cruelty
+Nonaggressive: property destruction, stealing, lying, running away, truancy
+After 18 it is considered antisocial personality disorder
+Psychotherapy is first line
+
+Disruptive mood dysregulation disorder
+Severe recurrent verbal or physical outbursts out of proportion to the situation
+Irritable or angry between outbursts
+≥1 year; may progress to adult depression
+Not diagnosed before age 6 or after 18
+Psychotherapy is first line
+
+Intellectual disability
+Deficits in cognitive, social and practical function
+Linked to male sex, chromosomal abnormalities, congenital infection, teratogens including alcohol and drugs, inborn errors of metabolism
+Usually no cause is identified
+Intellectual: poor reasoning, problem solving, planning, test performance
+Adaptive: poor hygiene, social function, activities of daily living (ADLs)
+Onset before 18; severity set by support needed, not IQ
+Mild: independent ADLs. Moderate: some support. Severe: significant. Profound: fully dependent
+Down syndrome: top chromosomal cause. Fetal alcohol: top preventable. Fragile X: top inherited
+Prevention: public education and prenatal screening and care
+Family counseling, speech, language, occupational and physical therapy, behavioral, educational and social skills help
+
+Specific learning disorder
+Reading, math or writing skills well below age and intelligence
+Reading disorder is most common
+Remedial therapy aimed at the deficit
+
+Tourette syndrome
+Multiple motor tics (blinking, grimacing) plus ≥1 vocal tic (grunting, coprolalia, echolalia)
+More in males; genetic predisposition; linked to ADHD, learning disorders, OCD
+Briefly suppressible; worse with stress and fatigue
+Begins before 18, causes impairment, lasts >1 year, many times a day or nearly daily
+Coprolalia: obscene words. Echolalia: repeating others
+Behavior therapy first (habit reversal most effective); then medication if failed or severe
+
+Persistent tic disorder
+Motor or vocal tics, not both, for >1 year
+
+Separation anxiety disorder
+Fear of separation from attachment figure or home
+Normal from about 1 year, peaking at 18 months; may follow a stressor
+≥4 weeks in children, ≥6 months in adults
+May show as somatic complaints to avoid school or work
+Needs 3 of: distress on separation, dysfunction, worry about losing the figure, reluctance to leave or be alone, nightmares, physical symptoms
+CBT, family therapy, SSRIs as adjunct
+
+Schizophrenia
+Positive: hallucinations, delusions, disorganized thought or behavior. Negative: flat affect, withdrawal, apathy
+About 1%, males more; onset 18-25 in men, 25-35 in women
+Risk higher with affected first-degree relative; up to 50% attempt and 10% die by suicide
+Cause unknown: dopamine dysregulation (frontal low, limbic high); large ventricles, reduced cortex
+Cognitive impairment (speed, working memory, attention, social); mood and anxiety symptoms common
+≥6 months with dysfunction, ≥2 of: hallucinations (usually auditory), delusions, disorganized speech, disorganized or catatonic behavior, negative symptoms
+One of the 2 must be hallucinations, delusions or disorganized speech
+Five As: flat affect, avolition, asociality, anhedonia, apathy
+Lifelong meds, psychotherapy, social skills and vocational training, coordinated specialty care
+Family psychoeducation lowers relapse
+Negative symptoms are harder to treat; atypicals preferred
+Differential includes organic disease, other psychiatric illness, substance-induced psychosis
+
+Schizophreniform disorder
+Like schizophrenia but lasting 1-6 months
+May follow stressors; fewer negative symptoms and better prognosis than schizophrenia
+Better: acute onset with positive symptoms, no family history, quick response to treatment
+Worse: onset before 13, insidious with depression, prior developmental delay, timid and introverted
+
+Brief psychotic disorder
+Psychosis for 1 day to 1 month
+May follow stressors; better prognosis than schizophrenia
+
+Schizoaffective disorder
+Psychosis plus manic or depressive episodes
+Also ≥2 weeks of psychosis without a mood episode
+Mood symptoms present most of the time
+Psychosis often persists after mood resolves
+
+Delusional disorder
+Persistent, often nonbizarre delusions for ≥1 month
+No disorganized thought, hallucinations or negative symptoms; function mostly intact
+Jealous, paranoid, somatic, erotomanic or grandiose
+Folie à deux: shared delusion; separate the pair and treat individually
+
+Dissociative identity disorder
+≥2 distinct identities with separate memories and behaviors; memory gaps
+Usually unaware of the other identities; more in females
+Linked to trauma, child abuse, PTSD, borderline, somatic symptom disorder, depression
+
+Depersonalization/derealization disorder
+Persistent detachment from own body or thoughts, or surroundings feel unreal
+Reality testing and insight intact
+Brief episodes under severe stress do not qualify
+
+Dissociative amnesia
+Cannot recall important personal information, usually after trauma or stress
+Procedural memory preserved
+Fugue subtype: sudden unexpected travel, later forgotten
+Suicide risk rises as memories return
+
+Generalized anxiety disorder
+Uncontrollable worry about many topics, most days for ≥6 months, with impairment
+Onset early 20s; more in females
+≥3 of restlessness, fatigue, poor concentration, irritability, muscle tension, sleep disturbance (children need 1)
+Not due to substances, medication or another disorder
+First line: CBT, applied relaxation or biofeedback plus SSRI or SNRI
+Second line: buspirone, TCAs, short-term benzodiazepines
+Mnemonic Worry WARTS: wound up, worn out, absent-minded, restless, tense, sleep disturbance
+
+Panic disorder
+Recurrent unexpected attacks, usually ≤30 minutes
+More in females, any age, strongly genetic; agoraphobia and higher suicide risk
+Attack: ≥4 symptoms peaking within 10 minutes: palpitations, sweating, chest pain, dyspnea, nausea, trembling, dizziness, fear of dying or going crazy, depersonalization, hot flashes, chills, paresthesia
+Lactate infusion may trigger attacks in the susceptible
+Then ≥1 month of worry about attacks or their consequences, or maladaptive avoidance
+Rule out angina, MI, arrhythmia, hyperthyroidism, pheochromocytoma, hypoglycemia, substances, GAD, PTSD
+Acute: benzodiazepine (clonazepam), taper once long-term therapy works
+Long term: SSRI (sertraline); CBT gives higher and longer-lasting response
+
+Social anxiety disorder
+Fear of criticism or embarrassment in social situations, usually ≥6 months, recognized as excessive
+Anticipatory anxiety, palpitations, sweating, avoidance
+First line: CBT (graded exposure, relaxation) or SSRI, by patient preference
+Second line: benzodiazepine if no substance risk, or phenelzine
+Performance-only (speaking, tests, sex): propranolol first; then CBT, benzodiazepine, SSRI
+
+Specific phobia
+Excessive fear of an object or situation (animals, heights, airplanes), ≥6 months
+Most begin in childhood
+CBT first; then SSRIs or benzodiazepines
+
+Agoraphobia
+Fear of panic-like symptoms in ≥2 situations where escape or help is hard
+May become homebound; linked to panic disorder
+CBT and SSRIs
+
+Obsessive-compulsive disorder
+Obsessions: unwanted intrusive thoughts, urges or images causing anxiety
+Compulsions: rituals or mental acts that neutralize it (washing, counting, checking)
+Often >1 hour daily; late adolescence or early adulthood; sexes equal; chronic
+Ego-dystonic: patient wants it gone
+Orbitofrontal cortex and basal ganglia (cortico-striato-thalamo-cortical circuit)
+May present to dermatology for overwashing
+High-dose SSRI, or clomipramine; CBT with exposure; patient education
+
+Body dysmorphic disorder
+Preoccupation with slight or imagined flaws; many cosmetic procedures
+Acknowledge distress, do not call it imagined, assess insight, avoid unneeded procedures
+CBT and SSRIs
+
+Hoarding disorder
+Distress discarding items regardless of value; unsafe living space
+CBT and SSRIs
+
+Excoriation disorder
+Recurrent skin picking with lesions, distress and attempts to stop
+Rule out pruritus such as from primary biliary cholangitis
+CBT and SSRIs
+
+Trichotillomania
+Recurrent hair pulling with loss; regrowth of differing lengths
+Rule out tinea capitis, alopecia
+CBT and SSRIs
+
+Kleptomania
+Recurrent urge to steal without need or financial gain
+Linked to OCD, anxiety, eating and substance disorders
+CBT and SSRIs
+
+Post-traumatic stress disorder
+After life-threatening trauma, experienced or witnessed
+Intrusions (nightmares, flashbacks), avoidance, negative mood and cognition (numbness, guilt, self-blame), hyperarousal (startle, sleep, irritability, concentration)
+Lasts >1 month with impairment; substance use, anxiety, depression common
+Top causes: men, sexual assault then war; women, childhood abuse then sexual assault
+CBT plus SSRI or SNRI; CBT alone, SSRI alone or both similarly effective
+Prazosin for nightmares
+
+Acute stress disorder
+Same picture as PTSD, lasting ≥3 days and under 1 month
+Begins within 1 month of the trauma
+Trauma-focused CBT or EMDR; SSRIs or SNRIs second line
+
+Dementia
+Global cognitive decline, stable consciousness, progressive; highest over age 85
+Alzheimer 65%, vascular 20%
+Causes (DEMENTIASS): degenerative, endocrine, metabolic, exogenous toxins, neoplasia, trauma, infection, affective (pseudodementia), stroke or structure
+Patient usually unconcerned; family brings them in
+Preclinical: slight forgetfulness, self-caring. Mild: executive impairment, may need hygiene prompts. Moderate: agnosia, needs help dressing. Severe: oriented to person only, dependent, aphasia
+Wandering, aggression, mood and personality change
+Clinical diagnosis: MMSE <24 or MoCA <26; autopsy is definitive
+Rule out reversible: UA, CBC, ESR, B12, folate, CMP, TFTs, HIV, RPR, head CT or MRI
+Cholinesterase inhibitor first; add memantine if moderate or severe
+Low-dose antipsychotic for aggression or psychosis (boxed mortality warning in elderly); avoid benzodiazepines
+Structured routine, cues, caregiver support
+
+Delirium
+Acute fluctuating disturbance of consciousness over hours to days; reversible
+Children, elderly, hospitalized and ICU patients
+Hallucinations, illusions, delusions; combative or stuporous; poor attention and short-term memory; reversed sleep cycle; sundowning
+History, exam, vitals, oximetry, electrolytes, glucose, CBC, UA; check UTI, new drugs, substances, organ failure
+CAM: acute or fluctuating plus inattention, plus disorganized thought or altered consciousness
+Causes (I WATCH DEATH): infection, withdrawal, acute metabolic, trauma, CNS, hypoxia, deficiencies, endocrine, acute vascular, toxins, heavy metals
+Treat cause, fluids and electrolytes, glasses and hearing aids, low-dose haloperidol for agitation, restraints sparingly
+Can be superimposed on dementia
+
+Major depressive disorder
+One or more major depressive episodes; women 2:1; lifetime 15-25%
+Mid-20s onset; risk up with age in elderly, chronic illness, stress; 2-9% die by suicide
+≥2 weeks, ≥5 SIGECAPS symptoms, including depressed mood or anhedonia
+Psychotic features: usually mood-congruent, only during episodes
+Atypical: weight gain, oversleeping, rejection sensitivity
+Seasonal: usually winter; light therapy with or without antidepressant
+First: SSRI (fluoxetine preferred); allow 2-6 weeks; continue ≥6 months past remission
+Partial response: add bupropion or aripiprazole. No response: another SSRI or second-line drug
+Most effective: psychotherapy plus antidepressant
+2 episodes: maintain 1-3 years. 3 or more: indefinitely
+Rule out bipolar disorder first, since SSRIs can trigger mania
+
+Postpartum blues
+Within 2 weeks of delivery: sadness, labile mood
+No thoughts of harming self or baby
+
+Postpartum depression
+1-3 months after delivery; about 10%, often recurs
+Depressive symptoms with sleep problems and anxiety
+May have thoughts of harming self or baby
+
+Postpartum psychosis
+2-3 weeks after delivery
+Delusions, disorganized behavior; may have thoughts of harming the baby
+
+Persistent depressive disorder (dysthymia)
+Depressed mood with ≥2 symptoms (1 in children), most days for >2 years
+Never symptom-free more than 2 months; feels lifelong
+Double depression: major episode on top
+Psychotherapy most effective; often resistant; SSRIs, ECT
+
+Adjustment disorder
+Anxiety or depressive symptoms after a non-life-threatening stressor (divorce, job loss)
+Starts within 3 months; resolves within 6 months after it ends
+Impairs function; does not meet another disorder
+Supportive psychotherapy and coping skills; no drugs
+
+Bipolar I disorder
+Manic episode; depressive episode not required
+Onset about 20; family history matters; episodes more frequent with age; 10-15% die by suicide
+Maintenance mood stabilizer, usually lifelong; lithium first
+
+Bipolar II disorder
+Hypomania plus ≥1 major depressive episode
+Maintenance as for bipolar I
+
+Cyclothymic disorder
+≥2 years alternating hypomanic and depressive symptoms below full episode criteria
+
+Paranoid personality disorder
+Cluster A (weird): distrustful, suspicious, reads others as malevolent
+Defense: projection
+
+Schizoid personality disorder
+Cluster A: detached loner who prefers being alone; restricted emotion
+
+Schizotypal personality disorder
+Cluster A: odd behavior, perceptions and appearance
+Magical thinking, ideas of reference
+
+Borderline personality disorder
+Cluster B (wild): unstable mood, relationships and self-image; emptiness
+Impulsive; history of suicidal ideation or self-harm
+Defense: splitting
+
+Histrionic personality disorder
+Cluster B: very emotional, attention seeking, theatrical, sexually provocative
+
+Narcissistic personality disorder
+Cluster B: grandiose, entitled, needs admiration, lacks empathy
+
+Antisocial personality disorder
+Cluster B: violates rights, norms and laws; impulsive, no remorse
+At least 18, with conduct disorder before 15
+
+Obsessive-compulsive personality disorder
+Cluster C (worried): perfection, order and control over efficiency
+Inflexible morals; ego-syntonic; no true obsessions or compulsions
+
+Avoidant personality disorder
+Cluster C: inhibited, rejection sensitive, fears ridicule but wants friends
+
+Dependent personality disorder
+Cluster C: submissive, clingy, helpless, needs care, trouble deciding
+Defense: regression
+
+Substance use disorder
+Impairing pattern with ≥2 of 11 criteria within 1 year
+Impaired control: more than intended, failed cutting down, much time spent, craving
+Social: failed obligations, continued despite relationship problems, gives up activities
+Risky: use when hazardous, use despite physical or psychological harm
+Pharmacologic: tolerance, withdrawal (neither is required)
+Mild 2-3, moderate 4-5, severe ≥6
+Clinical diagnosis; urine and blood toxicology, LFTs, ethanol level
+
+Alcohol use disorder
+Male 4:1, ages 21-34, female rates rising; family history
+Look for palmar erythema, telangiectasia, organ damage; may present with poor sleep or anxiety
+CAGE: cut down, annoyed, guilty, eye opener; more than one yes makes it likely
+AST:ALT >2:1; high LDH, carbohydrate-deficient transferrin, MCV
+Naltrexone first; long-term rehabilitation such as AA
+Complications: gastritis, ulcers, bleeding, varices, Mallory-Weiss, pancreatitis, liver disease, DTs, hallucinosis, neuropathy, Wernicke, Korsakoff, fetal alcohol syndrome, cardiomyopathy, anemia, aspiration, trauma (subdural)
+
+Anorexia nervosa
+Risks: female, low self-esteem, high socioeconomic status, modeling, gymnastics, ballet, running; linked to OCD, depression, anxiety
+Perfectionism, distorted body image, fear of weight gain
+Restricting type, or binge-eating/purging type
+BMI <18.5, lanugo, dry skin, bradycardia, hypotension, lethargy, cold intolerance, hypothermia
+Usually not distressed, so resists treatment
+Check weight, BMI, CBC, electrolytes, endocrine, ECG, comorbidities
+Monitor intake, hospitalize if needed, watch refeeding; family-focused psychotherapy
+SSRIs do not work until weight is restored; avoid bupropion
+Mortality >10%
+
+Bulimia nervosa
+Binges with purging, fasting or exercise, at least weekly for 3 months
+More in females; low self-esteem, mood disorders, OCD
+Normal or high weight; distressed, so easier to treat
+Enamel erosion, large parotids, hand scars
+Psychotherapy with or without SSRI; avoid bupropion
+
+Paraphilic disorders
+Unusual sexual fantasies, urges or acts >6 months with significant impairment; eight types
+Voyeuristic: watching unsuspecting people. Exhibitionistic: exposing genitals. Frotteuristic: rubbing a nonconsenting person
+Pedophilic: involving children. Fetishistic: objects. Transvestic: cross-dressing
+Sadism: inflicting suffering. Masochism: receiving it
+Insight-oriented and behavioral therapy; antiandrogen (medroxyprogesterone) for hypersexual activity
+
+Gender dysphoria
+Distressing mismatch between gender identity and assigned gender >6 months; impairs function
+Book: more in males
+Being transgender or nonconforming is not itself a disorder
+Comorbid depression, anxiety, substance use, personality disorders
+Treat comorbidities; discuss hormones or surgery if wanted
+Teens: puberty suppression possible, with family support, safety assessment and specialists
+
+Sexual dysfunction
+Problems with desire, arousal, orgasm or pain; 30% prevalence
+One third biologic, one third psychological
+PDE5 inhibitors (sildenafil, tadalafil); if SSRI-caused, switch to bupropion; sensate focus
+
+Primary insomnia
+Not due to another condition; trouble starting or keeping sleep, or unrefreshing, 3 times weekly for 1 month
+Sleep hygiene first, then CBT-I; drugs under 2 weeks
+
+Primary hypersomnia
+Excess day or night sleep >1 month without another cause
+Stimulants first; SSRIs may help
+
+Narcolepsy
+Onset usually before 30; may be genetic
+Sleep attacks, short REM latency, 3 times weekly for 3 months; low CSF hypocretin
+Cataplexy, hypnagogic (going to sleep) and hypnopompic (waking) hallucinations, sleep paralysis
+Scheduled naps plus amphetamine or modafinil; SSRIs for cataplexy
+
+Sleep apnea
+Breathing disruption with daytime sleepiness
+Central: airflow and effort stop; morning headache, mood change, waking
+Obstructive: blocked airway, snoring; male, obesity, airway surgery, septal deviation, large tongue or uvula, retrognathia
+Sudden death in infants and elderly, headache, depression, high systolic pressure, pulmonary hypertension
+Polysomnography
+Obstructive: CPAP, weight loss; children, tonsil and adenoid surgery. Central: BiPAP with backup rate if severe
+
+Circadian rhythm sleep disorder
+Jet lag, shift work, delayed phase (night owl), advanced phase (early bird)
+Jet lag resolves in 2-7 days; light therapy for shift work and delayed phase
+Modafinil for shift work; melatonin 30 minutes before desired bedtime
+
+Somatic symptom disorder
+Distressing symptoms with excessive thoughts and behaviors, with or without illness; high care use
+One regular clinician, validate, avoid needless tests, psychotherapy
+
+Illness anxiety disorder
+≥6 months of fear of serious illness with few or no symptoms despite reassurance
+Excess checking or avoidance
+CBT, then other psychotherapy, then antidepressant
+
+Conversion disorder
+Motor or sensory deficits incompatible with disease, often after stress
+Hoover sign, eyes shut in seizure with normal EEG, tremor fades with distraction
+La belle indifference (not required); may coexist with epilepsy
+Psychotherapy, PT and OT, treat comorbidities; aim is function
+
+Factitious disorder
+Fakes or self-induces illness for the sick role (primary gain); formerly Munchausen
+Imposed on another: caregiver induces illness; contact authorities
+Psychotherapy, minimal testing
+
+Malingering
+Intentional feigning for external gain (money, housing, legal)`),
+Drugs:load(`
+CNS stimulants
+Methylphenidate, dextroamphetamine, amphetamine salts
+First line for ADHD at age 6+
+Cause weight loss, insomnia, anxiety, irritability, headache, worse tics, slowed growth (recovers after stopping)
+Give after meals
+Contraindicated with illicit substance use or if the parent or guardian objects
+
+Atomoxetine
+Norepinephrine reuptake inhibitor, nonstimulant
+Second line for ADHD; may be tried first to avoid stimulant effects
+
+Alpha-2 agonists (clonidine, guanfacine)
+Third line for ADHD
+For tics: less effective but better side effects
+
+Bupropion and TCAs
+Third line for ADHD
+
+VMAT2 inhibitor (tetrabenazine)
+Depletes dopamine for tics
+Preferred over blockers; no tardive dyskinesia
+
+Antipsychotics for tics
+Fluphenazine, risperidone, haloperidol, pimozide
+Typicals (haloperidol, pimozide) for severe refractory tics
+
+High-potency typicals
+Haloperidol, fluphenazine; D2 antagonists
+Psychosis, acute agitation, acute mania, Tourette; better for positive symptoms
+EPS more than anticholinergic effects
+QTc prolongation and torsades, especially IV haloperidol; NMS
+Depot forms help adherence
+
+Low-potency typicals
+Thioridazine, chlorpromazine; D2 antagonists
+Same indications as high potency
+Anticholinergic effects more than EPS; more sedation and orthostasis
+Thioridazine: QTc prolongation, irreversible retinal pigmentation
+
+Atypical antipsychotics
+Risperidone, quetiapine, olanzapine, paliperidone, ziprasidone, clozapine
+D2 and 5-HT2A antagonists
+First line for schizophrenia: fewer EPS and anticholinergic effects
+Weight gain, dyslipidemia, type 2 diabetes, sedation
+QTc prolongation (ziprasidone); high prolactin (risperidone)
+Depot: risperidone, olanzapine, paliperidone
+
+Aripiprazole
+D2 partial agonist, 5-HT1A partial agonist, 5-HT2A antagonist
+Agonist when dopamine is low, antagonist when high
+Like other atypicals but no hyperprolactinemia; depot available
+
+Clozapine
+For treatment resistance (2 failed drugs) and severe tardive dyskinesia
+Agranulocytosis: weekly CBC in the first 6 months
+
+SSRIs for anxiety
+Fluoxetine, sertraline, paroxetine, citalopram, escitalopram
+First line for GAD, OCD, panic
+Nausea, GI upset, sleepiness, sexual dysfunction, agitation
+
+SNRIs
+Venlafaxine, duloxetine
+First line for GAD
+Hypertension, stimulant effects
+
+Buspirone
+5-HT partial agonist
+Second line for GAD and social phobia; useful if SSRIs cause sexual dysfunction
+Headache, dizziness, nausea; no tolerance, dependence or withdrawal
+Do not combine with MAOIs
+
+Propranolol
+Beta blocker for performance anxiety
+Bradycardia, hypotension
+
+Benzodiazepines
+Clonazepam, alprazolam
+Short-term anxiety, insomnia, alcohol withdrawal, muscle spasm, night terrors, sleepwalking
+More sleep, abuse, tolerance, dependence, disinhibition in young or old, confusion
+Abruptly stopping short-acting agents can cause seizures
+
+Cholinesterase inhibitors
+Donepezil, rivastigmine, galantamine
+First drugs for dementia
+
+Memantine
+NMDA antagonist
+Added for moderate to severe Alzheimer dementia
+
+SSRIs for depression
+Sexual effects, GI upset, agitation, insomnia, tremor, diarrhea
+Serotonin syndrome with MAOIs, illicit drugs or herbals: fever, myoclonus, hyperreflexia, mental change, collapse
+Paroxetine in pregnancy: heart defects (1st trimester), pulmonary hypertension (3rd)
+Discontinuation: flu-like, nausea, insomnia, sensory changes, mainly short-acting
+Stop ≥2 weeks before an MAOI; fluoxetine 5 weeks
+
+Bupropion
+Depression, anxiety, smoking cessation
+Lowers seizure threshold; few sexual effects
+Contraindicated in eating and seizure disorders
+
+Mirtazapine
+Depression, anxiety
+Weight gain, sedation; few sexual effects
+
+Trazodone
+Depression, anxiety, insomnia
+Very sedating; priapism
+
+SNRIs for depression and pain
+Venlafaxine, duloxetine; depression, anxiety, neuropathic pain
+Noradrenergic effects at high dose; venlafaxine raises diastolic pressure
+
+Tricyclic antidepressants
+Nortriptyline, desipramine, amitriptyline, imipramine, clomipramine
+Depression, anxiety, neuropathic pain, migraine; imipramine enuresis; clomipramine OCD
+Antihistamine: sedation, weight gain. Anticholinergic: dry mouth, tachycardia, retention. Antiadrenergic: orthostasis
+Overdose (Tri-Cs): convulsions, coma, cardiac arrhythmia; also fever, respiratory depression
+Sodium bicarbonate for QRS >100 ms, hypotension or ventricular arrhythmia
+
+MAO inhibitors
+Phenelzine, tranylcypromine, selegiline (also patch)
+Depression, especially atypical
+Tyramine (aged cheese, red wine) causes hypertensive crisis
+Sexual effects, orthostasis, weight gain
+
+Lithium
+First-line stabilizer; mania (with antipsychotic), prophylaxis, depression augmentation; lowers suicide risk
+Therapeutic 0.8-1.2 mEq/L
+Thirst, polyuria, diabetes insipidus, tremor, weight gain, hypothyroidism, nausea, vomiting, diarrhea, seizures, acne, hyperparathyroidism with high calcium
+Ebstein anomaly (0.1%, first trimester)
+Toxicity >1.5: ataxia, dysarthria, delirium, acute kidney failure
+Avoid with poor renal function, low sodium, dehydration, significant heart disease
+
+Lamotrigine
+Second-line stabilizer, anticonvulsant
+Blurred vision, GI upset, Stevens-Johnson; titrate slowly
+
+Carbamazepine
+Alternative stabilizer; trigeminal neuralgia
+Nausea, rash, leukopenia, AV block, hyponatremia (ADH)
+Neural tube defects 0.5-1%; rare aplastic anemia (CBC every 2 weeks), Stevens-Johnson
+
+Valproic acid
+Bipolar, anticonvulsant
+Nausea, vomiting, tremor, sedation, hair loss, weight gain
+Neural tube defects 3-5%
+Rare pancreatitis, low platelets, fatal liver injury, agranulocytosis; avoid in liver disease
+
+Naltrexone
+Mu-opioid blocker; first line to cut alcohol craving, can start while drinking
+Prevents opioid relapse; longer acting
+
+Disulfiram
+Acetaldehyde dehydrogenase inhibitor
+With alcohol: flushing, nausea, vertigo, palpitations
+
+Naloxone
+Reverses acute opioid intoxication
+Short acting, so repeat doses
+
+Buprenorphine and methadone
+Treat opioid withdrawal and craving
+
+Sleep drugs
+Diphenhydramine, zolpidem, zaleplon, trazodone
+Short-term insomnia use
+
+Modafinil
+Narcolepsy, shift work sleep disorder`),
+Concepts:load(`
+Delusion, hallucination, illusion
+Delusion: fixed false belief
+Hallucination: perception with no stimulus
+Illusion: misperceived real stimulus
+
+Psychosis versus schizophrenia
+Psychosis: hallucinations or delusions without insight; not the same as schizophrenia
+
+Psychotic disorder durations
+Brief: 1 day to 1 month
+Schizophreniform: 1-6 months
+Schizophrenia: over 6 months
+
+Schizotypal versus schizoid
+Schizotypal: magical thinking
+Schizoid: loner
+
+Catatonia
+Odd posturing, mutism, immobility in severe disease
+Benzodiazepine challenge and ECT
+
+Acute dystonia
+Hours; painful sustained spasm (torticollis, oculogyric crisis)
+Benztropine or diphenhydramine; prophylaxis if prone
+
+Akathisia
+Weeks; distressing restlessness
+Lower dose; propranolol, lorazepam or benztropine
+
+Drug-induced parkinsonism
+Weeks; tremor, shuffling gait, cogwheeling (book labels this row dyskinesia)
+Lower or stop dose; benztropine or amantadine
+
+Tardive dyskinesia
+Months; painless involuntary mouth and face movements; about 50% irreversible
+Likely dopamine receptor sensitization
+Stop or lower drug, or switch to clozapine or quetiapine
+Anticholinergics or lowering the dose may worsen it at first
+If that fails: valbenazine or deutetrabenazine
+
+Neuroleptic malignant syndrome
+Any time; fever, rigidity, autonomic instability, high CK and WBC, delirium
+Stop drug, ICU support, dantrolene or bromocriptine
+
+EPS timeline (4 and A)
+4 hours dystonia, 4 days akinesia, 4 weeks akathisia, 4 months tardive dyskinesia
+
+Treating dissociative disorders
+Symptoms not explained by substances or another condition
+Psychotherapy first; SSRIs for comorbidities
+
+OCD versus OCPD
+OCD: true obsessions and compulsions, ego-dystonic
+OCPD: rigid and overconscientious, ego-syntonic
+
+Delirium versus dementia
+Attention: impaired versus usually alert
+Onset: acute versus gradual
+Course: fluctuating versus progressive
+Consciousness: clouded versus intact
+Hallucinations: often visual or tactile versus about 30% of advanced cases
+EEG: diffuse slowing versus no change
+Prognosis: reversible versus mostly not (up to 15% reversible)
+
+Delirium management
+Less noise, grouped care, day and night lighting, reassurance, family or sitters, mobilize, avoid restraints
+Nonopioid pain control when possible; antipsychotics off label; benzodiazepines for withdrawal
+
+SIGECAPS
+Sleep, interest, guilt, energy, concentration, appetite or weight, psychomotor change, suicidal thoughts
+
+DIG FAST
+Distractibility, insomnia, grandiosity, flight of ideas, activity or agitation, sexual or pleasurable indiscretion, talkativeness
+
+Mania versus hypomania
+Mania: ≥1 week or hospitalized, marked impairment, may be psychotic
+Hypomania: ≥4 days; no hospitalization, no marked impairment, no psychosis
+
+Treating bipolar episodes
+Acute mania is an emergency
+Mild to moderate: atypical (olanzapine, quetiapine). Severe: lithium or valproate plus antipsychotic. Refractory: ECT
+Pregnancy: typical antipsychotic such as haloperidol; ECT if severe
+Depression: mood stabilizer first, with or without antidepressant; may add antipsychotic
+Antidepressants alone and dopamine agonists (ropinirole) can cause mania
+
+ECT
+Induced seizure under anesthesia; 2-3 weekly, 6-12 total
+Resistant or psychotic depression, suicidality, food refusal, catatonia, pregnancy, bipolar depression or mania
+No absolute contraindication; relative: recent MI or stroke, intracranial mass, anesthetic risk
+Anterograde amnesia, confusion, arrhythmia, headache
+
+Depression differential
+Medical: hypothyroidism, Parkinson, CNS or pancreatic cancer, stroke (anterior cerebral), dementia, parathyroid
+Substances: drugs, alcohol, antihypertensives, steroids, oral contraceptives
+Bereavement: waves of grief, usually under 6 months, resolves within 1 year; can become depression
+PMDD: like dysthymia but cyclic
+
+Personality disorders in general
+Stable traits turned rigid and maladaptive, with impairment
+MEDIC: maladaptive, enduring, deviates from culture, inflexible, causes impairment
+Ego-syntonic; collateral history helps
+Psychotherapy first; drugs only for mood, anxiety or psychotic symptoms
+
+Immature defenses 1
+Acting out: feelings expressed through actions
+Denial: refusing to accept reality
+Displacement: feelings moved to a neutral target
+Intellectualization: facts and logic to avoid emotion
+Passive aggression: nonconfrontational hostility
+
+Immature defenses 2
+Projection: own impulse attributed to others
+Rationalization: logical excuse for unacceptable behavior
+Reaction formation: acting opposite to true feelings
+Regression: return to earlier developmental stage
+Splitting: people are all good or all bad
+
+Mature defenses
+Sublimation: impulse channeled into acceptable outlet
+Altruism: coping by meeting others' needs
+Suppression: intentionally setting thoughts aside
+Humor: joking about what causes anxiety
+
+Alcohol intoxication and withdrawal
+Intoxication: disinhibition, lability, slurring, ataxia, aggression, blackouts, hallucinations, memory and judgment problems, stupor, coma
+6-24 h: anxiety, tremor, tachycardia, hypertension
+12-24 h: hallucinations (visual, auditory, tactile)
+12-48 h: seizures
+48-96 h: DTs with fever, agitation, disorientation, autonomic instability
+Mortality up to 5%
+
+Alcohol withdrawal treatment
+Vitals and electrolytes
+Thiamine before glucose (prevents Wernicke); folate, multivitamin
+Benzodiazepine taper (lorazepam, diazepam, chlordiazepoxide), sometimes large doses
+Haloperidol for psychotic symptoms
+
+Opioids
+Intoxication: euphoria then apathy, CNS and respiratory depression, constipation, miosis, bradycardia
+Pupils may not be pinpoint with co-ingestion
+Withdrawal: dysphoria, insomnia, anorexia, myalgia, fever, lacrimation, rhinorrhea, sweating, mydriasis, piloerection, nausea, cramps, diarrhea, yawning; not life-threatening, no seizures
+Mild: ondansetron, loperamide, benzodiazepines, NSAIDs. Severe: clonidine, buprenorphine, methadone
+Synthetic opioid with MPTP: parkinsonism from substantia nigra loss
+Severe pain is treated the same despite substance history
+Neonatal abstinence follows in utero exposure
+
+Sedatives
+Barbiturates: low safety margin, respiratory depression; withdrawal seizures, delirium, cardiovascular collapse
+Benzodiazepines: amnesia, ataxia, sleepiness; worse with alcohol; paradoxical agitation in elderly
+Withdrawal: rebound anxiety, seizures, tremor, insomnia, death (rare); treat with taper
+
+Inhalants
+Adolescents; short acting; tachycardia, nystagmus, tremor, ataxia, slurring, unconsciousness then headache, perioral rash
+Long term: CNS damage, neuropathy (B12)
+Withdrawal: dysphoria, headache, irritability
+
+Amphetamines and cocaine
+Agitation, euphoria, poor judgment, hypertension, tachycardia, mydriasis, hallucinations, paranoia
+Amphetamines: fever, sweating, angina, arrhythmia, seizures, grandiosity, skin picking, poor teeth; haloperidol for severe agitation, antiemetics, NSAIDs
+Cocaine: formication, sudden death, weight loss, septal perforation, ischemic ECG; benzodiazepines, labetalol
+Withdrawal crash: sleepiness, hunger, depression, suicidality, nightmares, constricted pupils
+IV benzodiazepines; avoid pure beta blockers
+
+Caffeine and nicotine
+Caffeine: restlessness, insomnia, diuresis, twitching, arrhythmia, flushing; withdrawal headache, lethargy
+Nicotine: restlessness, insomnia, anxiety, arrhythmia; withdrawal irritability, craving, weight gain, bradycardia, poor concentration
+
+PCP and LSD
+PCP: violence, psychosis, nystagmus, ataxia, fever, seizures, delirium; benzodiazepines or haloperidol, reassurance, gastric lavage; GI reabsorption can bring symptoms back
+LSD: visual hallucinations, flashbacks, mydriasis, anxiety, heightened senses; counseling, antipsychotics, benzodiazepines; no withdrawal
+
+Cannabis and club drugs
+Cannabis: euphoria, slowed time, appetite, dry mouth, red eyes, paranoia, low motivation
+Bath salts: agitation, delirium, psychosis for weeks; missed on routine urine screen
+GHB: hypotension, bradycardia, respiratory depression, seizures, high libido
+MDMA: bruxism, hyperthermia, hyponatremia, serotonin syndrome
+
+Symptom durations
+Acute stress under 1 month; PTSD over 1 month
+Adjustment under 6 months after stressor; GAD over 6 months
+MDD 2 weeks; mania 1 week; dysthymia and cyclothymia 2 years
+
+Eating disorder complications
+Cachexia, hypothermia, fatigue, low potassium, pH disturbance
+Arrhythmia, sudden death, hypotension, bradycardia, long QT
+Dental decay, abdominal pain, slow gastric emptying
+Amenorrhea, kidney stones, leukopenia, seizures, osteoporosis, stress fractures
+Refeeding: low phosphate, arrhythmia, respiratory failure, seizures
+
+Sex and sleep with aging
+Interest usually persists; men need more stimulation, weaker orgasm, longer refractory period
+Low estrogen: dryness and pain; hormone therapy or vaginal estrogen
+Sleep: more waking, less total sleep, more naps
+
+Sleep hygiene
+Regular schedule, less caffeine, no naps, warm evening bath, bed only for sleep and sex, early exercise, relaxation, no large late meals
+
+Abuse
+Often females under 35: marital discord, substance use, pregnancy, low income, restraining order; childhood abuse raises adult risk
+Somatic complaints, ED visits, delayed care, unexplained injuries, fear; partner answers for patient
+Children: precocious sexual behavior, genital trauma, STIs, UTIs
+Abusers usually male and known to victim
+Screen safety, give care and support, refer, document, know reporting laws
+
+Sexual assault evaluation
+Any sexual act without consent
+Injury exam, psychological evaluation, pregnancy test
+Chlamydia, gonorrhea, trichomonas; consider HIV, HSV, HBV, syphilis, CMV
+Forensic samples: buccal, vaginal, rectal, nails, blood, saliva
+Record contraception, last sex, condom, substances, STI history, assailant, time, place, acts, actions since
+
+Sexual assault prophylaxis (per book)
+Ceftriaxone plus azithromycin, with or without metronidazole
+Hepatitis B vaccine if unimmunized or unknown
+HIV PEP within 72 h: tenofovir-emtricitabine plus raltegravir
+HPV vaccine: females 9-26, males 9-21
+Ulipristal, levonorgestrel or Yuzpe regimen
+Mental health referral; follow up in 1-2 weeks
+
+Suicide risk
+About 45,000 US deaths yearly, 10th cause; 2nd at ages 15-24
+Prior attempt is strongest; male, over 45, psychiatric illness or admission, violence, substances, stressors, poor support, family history
+SAD PERSONS: sex, age, depression, previous attempt, ethanol, rational thinking loss, sickness, organized plan, no spouse, support lacking
+Women attempt more; men die more
+Protective: support, family, religion, pregnancy, parenthood
+Ask directly about ideation, intent, plan and means; full evaluation
+Emergency admission if suicidal, even involuntarily (including minors without parental consent)
+Antidepressant boxed warning under age 24`)};
+const Q=load(`
+Diseases
+A 22-year-old man is brought in by his parents. For 3 months he has heard two voices commenting on his actions, believes his neighbors read his thoughts, and has stopped attending class. His mood is flat but he has had no depressive or manic episodes. Toxicology is negative. Most likely diagnosis?
+Schizophreniform disorder|Schizophrenia-like picture lasting 1-6 months.
+Schizophrenia|Requires at least 6 months.
+Brief psychotic disorder|Lasts under 1 month.
+Schizoaffective disorder|Requires mood episodes.
+
+Diseases
+A 31-year-old woman has had 2 years of intermittent depressive episodes with auditory hallucinations. Over the past month her mood has been normal by her own and her family's account, yet she still hears voices and believes she is being followed. Most likely diagnosis?
+Schizoaffective disorder|Mood episodes plus at least 2 weeks of psychosis without them.
+Major depressive disorder|Psychotic features occur only during mood episodes.
+Schizophrenia|Mood episodes are not a major part of the illness.
+Delusional disorder|Hallucinations argue against it.
+
+Diseases
+A 45-year-old accountant has been convinced for 4 months that a coworker is secretly in love with him. He works well, speaks coherently, denies hallucinations and has no mood symptoms. Most likely diagnosis?
+Delusional disorder|Erotomanic delusion for over 1 month with function intact.
+Schizophrenia|Needs 2 or more symptoms for 6 months.
+Schizotypal personality disorder|Lifelong odd behavior and magical thinking, not one fixed delusion.
+Paranoid personality disorder|Pervasive distrust of others, not an erotomanic belief.
+
+Diseases
+A 24-year-old woman with no psychiatric history begins speaking incoherently and reporting visions 2 days after losing her home in a fire. Symptoms resolve completely by day 12. Most likely diagnosis?
+Brief psychotic disorder|Psychosis from 1 day to 1 month, often after a stressor.
+Schizophreniform disorder|Lasts 1-6 months.
+Acute stress disorder|Centers on intrusions, avoidance and arousal, not disorganized psychosis.
+Adjustment disorder|Causes mood or anxiety symptoms, not psychosis.
+
+Diseases
+A 4-year-old boy does not point or make eye contact, speaks few words, lines up toys for hours and screams when his routine changes. Hearing test is normal. Most likely diagnosis?
+Autism spectrum disorder|Social communication deficits plus restricted, repetitive behavior early in life.
+ADHD|Inattention and hyperactivity, without these social deficits.
+Intellectual disability|Global cognitive and adaptive deficits; does not explain the repetitive pattern.
+Fragile X syndrome|Would expect long face, large ears and large testes.
+
+Diseases
+A 5-year-old girl who walked and babbled normally as an infant lost those skills beginning around 6 months of age. She now wrings her hands constantly. Most likely diagnosis?
+Rett syndrome|Regression after normal development with hand wringing, mostly girls.
+Autism spectrum disorder|No classic hand wringing with marked physical regression.
+Fragile X syndrome|Features are dysmorphic, not regression.
+Intellectual disability|Describes function, not this specific course.
+
+Diseases
+An 8-year-old boy has argued with teachers and parents, refused rules and lost his temper for 9 months. He has not hurt people or animals, stolen or damaged property. Between outbursts his mood is normal. Most likely diagnosis?
+Oppositional defiant disorder|Defiance toward authority for 6 months or more.
+Conduct disorder|Requires violating others' rights.
+Disruptive mood dysregulation disorder|Irritability persists between outbursts and lasts 1 year.
+ADHD|Core problem is attention and activity, not defiance.
+
+Diseases
+A 29-year-old man has had 5 days of sleeping 3 hours, rapid speech and many new projects. He still works and has no psychosis. He had a 3-week depressive episode last year. Most likely diagnosis?
+Bipolar II disorder|Hypomania plus a major depressive episode.
+Bipolar I disorder|Needs mania: 1 week, hospitalization or marked impairment.
+Cyclothymic disorder|Symptoms stay below full episode criteria for 2 years.
+Major depressive disorder|Excluded by hypomania.
+
+Diseases
+A 35-year-old woman has worried most days for 8 months about money, health and her children. She is tense, tired and sleeps poorly. She has no discrete attacks. Most likely diagnosis?
+Generalized anxiety disorder|Broad worry for 6 months with physical symptoms.
+Panic disorder|Requires recurrent unexpected attacks.
+Illness anxiety disorder|Worry is limited to serious illness.
+Adjustment disorder|Follows a stressor and does not meet another disorder.
+
+Diseases
+A 27-year-old woman says her last psychiatrist was useless and you are the only good doctor. She describes stormy relationships, chronic emptiness and impulsive spending. Most likely diagnosis?
+Borderline personality disorder|Instability, emptiness, impulsivity and splitting.
+Histrionic personality disorder|Attention seeking and theatrical.
+Narcissistic personality disorder|Grandiose and lacks empathy.
+Dependent personality disorder|Submissive and clinging.
+
+Diseases
+A 19-year-old runner with a BMI of 22 reports binge eating followed by vomiting twice weekly for 5 months. Exam shows enamel erosion and large parotids. Most likely diagnosis?
+Bulimia nervosa|Binge and purge with normal weight.
+Anorexia nervosa|BMI is below 18.5, including in the purging type.
+Body dysmorphic disorder|Preoccupation with appearance flaws, not binges.
+Obsessive-compulsive disorder|Compulsions neutralize obsessions, not this pattern.
+
+Drugs
+A 26-year-old with major depression wants to quit smoking and is worried about sexual side effects. He has no seizures or eating disorder. Best medication?
+Bupropion|Treats depression, aids cessation, few sexual effects.
+Mirtazapine|Few sexual effects but no cessation role; weight gain.
+SSRIs for depression|Cause sexual side effects.
+Trazodone|Sedating; risk of priapism.
+
+Drugs
+A 30-year-old with schizophrenia has had no improvement after full trials of risperidone and olanzapine. Best next medication?
+Clozapine|Used after 2 failed drugs; monitor blood counts.
+Aripiprazole|Not the drug for resistant disease.
+High-potency typicals|More EPS, not preferred for resistance.
+Low-potency typicals|Not used for resistance.
+
+Drugs
+A 25-year-old stable on an antipsychotic develops galactorrhea and missed menses. Which alternative is least likely to raise prolactin?
+Aripiprazole|D2 partial agonist without hyperprolactinemia.
+Atypical antipsychotics|The group includes risperidone, a known cause.
+High-potency typicals|Strong D2 blockade raises prolactin.
+Low-potency typicals|Also D2 antagonists.
+
+Drugs
+A 40-year-old with bipolar disorder and hepatitis C needs maintenance therapy. Kidney function and ECG are normal. Which first-line drug is most appropriate?
+Lithium|First line; avoid mainly in renal or serious heart disease.
+Valproic acid|Contraindicated in liver disease.
+Carbamazepine|Alternative agent, not first line.
+Lamotrigine|Second line.
+
+Drugs
+A 52-year-old who still drinks daily asks for help reducing cravings. He takes no opioids. Best initial medication?
+Naltrexone|Cuts craving and can start while drinking.
+Disulfiram|Aversive; does not treat craving first line.
+Naloxone|Reverses opioid overdose.
+Buprenorphine and methadone|Treat opioid use.
+
+Concepts
+Two days after IV haloperidol, a man has a temperature of 40 C, rigidity, unstable blood pressure, confusion and very high CK. Most likely cause?
+Neuroleptic malignant syndrome|Fever, rigidity and high CK after antipsychotics.
+Serotonin syndrome|Follows serotonergic drugs; myoclonus and hyperreflexia.
+Acute dystonia|Sustained spasm without fever.
+Akathisia|Restlessness only.
+
+Concepts
+Three weeks after starting risperidone, a woman paces and says she cannot sit still. She is afebrile with normal tone. Most likely cause?
+Akathisia|Restlessness over weeks.
+Acute dystonia|Painful spasm within hours.
+Tardive dyskinesia|Involuntary mouth movements after months.
+Drug-induced parkinsonism|Tremor, shuffling and cogwheeling.
+
+Concepts
+A man furious at his supervisor goes home and yells at his children. Which defense mechanism?
+Displacement|Feeling moves to a safer target.
+Projection|Own impulse is attributed to others.
+Acting out|Feeling is expressed directly through action, without a substitute target.
+Reaction formation|Behaving opposite to the true feeling.
+
+Concepts
+Thirty hours after admission for surgery, a heavy drinker has a generalized seizure. He is otherwise oriented. What best explains it?
+Alcohol withdrawal seizure|Typical at 12-48 hours.
+Delirium tremens|48-96 hours with disorientation and autonomic instability.
+Alcoholic hallucinosis|Hallucinations at 12-24 hours, not seizures.
+Wernicke encephalopathy|Confusion, not an isolated seizure.
+
+Diseases
+A 78-year-old woman is agitated on the second night after hip surgery. This morning she was oriented; now she cannot focus, sees insects and dozes between outbursts. Most likely diagnosis?
+Delirium|Acute, fluctuating, inattentive.
+Dementia|Gradual, with intact consciousness.
+Brief psychotic disorder|Does not explain fluctuating attention in a medical setting.
+Schizophrenia|Needs 6 months of symptoms.
+
+Diseases
+A 74-year-old man is brought by his daughter for 2 years of worsening memory. He is unconcerned, alert, and now needs help managing bills. Most likely diagnosis?
+Dementia|Gradual decline with stable consciousness.
+Delirium|Acute onset and clouded consciousness.
+Major depressive disorder|Pseudodementia comes with depressive symptoms.
+Dissociative amnesia|Follows stress and is not a progressive decline.
+
+Diseases
+A 28-year-old has sudden 10-minute spells of pounding heart, dyspnea and fear of dying. For 2 months she has worried about the next one. Cardiac and thyroid workup is normal. Most likely diagnosis?
+Panic disorder|Unexpected attacks followed by 1 month of worry.
+Generalized anxiety disorder|Continuous broad worry, not discrete attacks.
+Social anxiety disorder|Triggered by social scrutiny.
+Specific phobia|Tied to one object or situation.
+
+Diseases
+A 33-year-old has avoided buses, crowds and bridges for 8 months because escape would be hard if panic symptoms began. Most likely diagnosis?
+Agoraphobia|Fear in 2 or more hard-to-escape situations.
+Specific phobia|One feared object or situation.
+Social anxiety disorder|Fear is of embarrassment.
+Panic disorder|Defined by unexpected attacks, which are not described.
+
+Diseases
+Three weeks after a car crash, a 30-year-old has nightmares, flashbacks, startles easily and avoids driving. Most likely diagnosis?
+Acute stress disorder|3 days to under 1 month after trauma.
+Post-traumatic stress disorder|Needs more than 1 month.
+Adjustment disorder|Stressor is not life-threatening and lacks this picture.
+Specific phobia|Does not explain intrusions and hyperarousal.
+
+Diseases
+A 25-year-old spends 3 hours daily checking locks. She knows it is excessive and wishes she could stop. Most likely diagnosis?
+Obsessive-compulsive disorder|Ego-dystonic obsessions and compulsions.
+Obsessive-compulsive personality disorder|Ego-syntonic, without true compulsions.
+Generalized anxiety disorder|Worry without rituals.
+Hoarding disorder|Difficulty discarding items.
+
+Diseases
+A 9-year-old has blinked and grimaced for 18 months and also grunts and clears his throat many times daily. Most likely diagnosis?
+Tourette syndrome|Multiple motor plus at least 1 vocal tic over 1 year.
+Persistent tic disorder|Motor or vocal, not both.
+ADHD|Associated, but does not cause tics.
+Obsessive-compulsive disorder|Compulsions answer obsessions.
+
+Diseases
+A woman 2.5 weeks after delivery is disorganized and insists her baby has been replaced. Most likely diagnosis?
+Postpartum psychosis|Delusions and disorganization after delivery.
+Postpartum depression|Mood symptoms predominate.
+Postpartum blues|Mild, with no psychosis.
+Brief psychotic disorder|The postpartum timing points to the specific diagnosis.
+
+Diseases
+A man develops leg paralysis after a family argument. Hoover sign is positive and imaging is normal. He denies trying to fake it. Most likely diagnosis?
+Conversion disorder|Deficit incompatible with disease, not intentional.
+Factitious disorder|Intentional, to assume the sick role.
+Malingering|Intentional, for external gain.
+Somatic symptom disorder|Centers on distress about symptoms, not an incompatible deficit.
+
+Drugs
+A 68-year-old with mild Alzheimer disease needs initial drug therapy for memory. Best choice?
+Cholinesterase inhibitors|First line.
+Memantine|Added for moderate to severe disease.
+Benzodiazepines|Worsen confusion.
+Atypical antipsychotics|Reserved for aggression or psychosis.
+
+Drugs
+A 29-year-old with a seizure disorder and depression has insomnia and weight loss. Which antidepressant best helps sleep and appetite?
+Mirtazapine|Causes sedation and weight gain.
+Bupropion|Lowers seizure threshold.
+Tricyclic antidepressants|Can cause seizures in overdose and are not preferred.
+SSRIs for depression|Can worsen insomnia.
+
+Drugs
+A 34-year-old taking an antidepressant has a severe headache and blood pressure of 220/120 after aged cheese and red wine. Which drug class?
+MAO inhibitors|Tyramine causes hypertensive crisis.
+SNRIs for depression and pain|Raise pressure by dose, not with tyramine.
+Tricyclic antidepressants|Cause orthostasis.
+SSRIs for depression|Risk serotonin syndrome, not a tyramine crisis.
+
+Diseases
+A 14-year-old has, over the past year, set fire to a shed, hurt a neighbor's cat, shoplifted and skipped school. Most likely diagnosis?
+Conduct disorder|Violates rights and norms for 1 year.
+Oppositional defiant disorder|Defiance without serious violation of rights.
+Antisocial personality disorder|Requires age 18.
+Disruptive mood dysregulation disorder|Outbursts with persistent irritability, not this pattern.
+
+Diseases
+A 9-year-old has had explosive outbursts several times a week for 14 months and remains irritable between them. Most likely diagnosis?
+Disruptive mood dysregulation disorder|Outbursts plus irritable mood for 1 year or more.
+Oppositional defiant disorder|Defiance without this persistent severe picture.
+Conduct disorder|Centers on violating others' rights.
+Bipolar I disorder|Requires distinct manic episodes.
+
+Diseases
+A 7-year-old has had stomachaches before school for 6 weeks, will not sleep alone and fears his mother will die. Most likely diagnosis?
+Separation anxiety disorder|At least 4 weeks in a child.
+Social anxiety disorder|Fear of scrutiny, not separation.
+Specific phobia|Limited to one object or situation.
+Generalized anxiety disorder|Worry spans many topics for 6 months.
+
+Diseases
+A 21-year-old wants friends but has declined invitations for years because she expects to be ridiculed. She feels inadequate in most settings. Most likely diagnosis?
+Avoidant personality disorder|Wants closeness but fears rejection.
+Schizoid personality disorder|Does not want relationships.
+Schizotypal personality disorder|Odd beliefs and behavior.
+Dependent personality disorder|Clings and needs care.
+
+Diseases
+A 40-year-old night guard has no close friends, wants none and seems indifferent to praise. He has no odd beliefs. Most likely diagnosis?
+Schizoid personality disorder|Detached loner by preference.
+Schizotypal personality disorder|Has magical thinking.
+Avoidant personality disorder|Wants friends.
+Paranoid personality disorder|Driven by distrust.
+
+Diseases
+A 36-year-old has had low mood, poor sleep and low energy most days for 3 years, never better for more than a few weeks. Most likely diagnosis?
+Persistent depressive disorder (dysthymia)|Chronic mood for over 2 years.
+Major depressive disorder|Defined by episodes with 5 symptoms.
+Cyclothymic disorder|Includes hypomanic symptoms.
+Adjustment disorder|Time limited after a stressor.
+
+Diseases
+A 23-year-old dancer with a BMI of 16 restricts food, fears weight gain and says she looks heavy. Most likely diagnosis?
+Anorexia nervosa|Low weight with distorted body image.
+Bulimia nervosa|Weight is normal or high.
+Body dysmorphic disorder|Concern is a specific flaw, not weight with restriction.
+Obsessive-compulsive disorder|Does not explain low weight and body image.
+
+Diseases
+A 22-year-old has sudden sleep attacks and his knees buckle when he laughs. Most likely diagnosis?
+Narcolepsy|Sleep attacks with cataplexy.
+Primary hypersomnia|Sleepiness without cataplexy.
+Sleep apnea|Breathing disruption and snoring.
+Circadian rhythm sleep disorder|Mistimed sleep schedule.
+
+Diseases
+A nursing assistant is found injecting herself with insulin to cause admissions. No financial or legal benefit is found. Most likely diagnosis?
+Factitious disorder|Self-induced illness for the sick role.
+Malingering|Has external gain.
+Conversion disorder|Not intentional.
+Illness anxiety disorder|Fears illness without producing it.
+
+Drugs
+A 10-year-old with ADHD has a parent who refuses stimulants. Best alternative?
+Atomoxetine|Second-line nonstimulant.
+CNS stimulants|Contraindicated when the guardian objects.
+Alpha-2 agonists (clonidine, guanfacine)|Third line.
+Bupropion and TCAs|Third line.
+
+Drugs
+A 30-year-old on an SSRI for worry has sexual dysfunction. Which anxiolytic is a second-line option without dependence?
+Buspirone|No tolerance, dependence or withdrawal.
+Benzodiazepines|Risk of dependence.
+Propranolol|Used for performance anxiety.
+SNRIs|First line, not the second-line agent asked for.
+
+Drugs
+A patient starting a mood stabilizer is told to report any new rash and that the dose must rise slowly. Which drug?
+Lamotrigine|Slow titration for Stevens-Johnson risk.
+Lithium|Watch levels, thyroid and kidneys.
+Valproic acid|Watch liver and pancreas.
+Carbamazepine|Can cause SJS, but slow titration is the hallmark of lamotrigine.
+
+Concepts
+After years on haloperidol, a man has repetitive lip smacking and tongue movements. Most likely cause?
+Tardive dyskinesia|Late, painless oral-facial movements.
+Acute dystonia|Painful spasm within hours.
+Akathisia|Restlessness.
+Drug-induced parkinsonism|Tremor and rigidity.
+
+Concepts
+Hours after a first dose of fluphenazine, a man's neck twists painfully and his eyes roll up. Most likely cause?
+Acute dystonia|Early sustained spasm.
+Tardive dyskinesia|Takes months.
+Neuroleptic malignant syndrome|Fever and rigidity.
+Akathisia|Restlessness over weeks.
+
+Concepts
+A woman angry about her own loss starts a charity to help others facing it. Which defense?
+Altruism|Coping by meeting others' needs.
+Sublimation|Channels an unacceptable impulse into an acceptable outlet.
+Suppression|Deliberately sets thoughts aside.
+Reaction formation|Acts opposite to true feelings.
+
+Diseases
+A 32-year-old is found in another city, unaware of how she got there and unable to recall who she is. This began after a violent assault. Workup is normal. Most likely diagnosis?
+Dissociative amnesia|Memory loss after trauma; fugue adds travel.
+Dissociative identity disorder|Requires distinct identities.
+Depersonalization/derealization disorder|Memory and identity stay intact.
+Dementia|Gradual decline, not sudden loss after stress.
+
+Diseases
+A 24-year-old repeatedly feels she is watching herself from outside her body. She knows this is only a feeling. Most likely diagnosis?
+Depersonalization/derealization disorder|Detachment with intact reality testing.
+Schizophrenia|Reality testing is impaired.
+Dissociative amnesia|Centers on recall.
+Dissociative identity disorder|Requires 2 or more identities.
+
+Diseases
+A 38-year-old interrupts the visit to say he deserves the department chief, not a resident. He belittles staff and expects praise. Most likely diagnosis?
+Narcissistic personality disorder|Grandiose, entitled, lacks empathy.
+Antisocial personality disorder|Violates laws and rights without remorse.
+Histrionic personality disorder|Theatrical attention seeking.
+Borderline personality disorder|Unstable self-image and relationships.
+
+Diseases
+A 29-year-old dresses oddly, believes songs on the radio refer to him and says he can sense the future. He has no hallucinations or fixed delusions. Most likely diagnosis?
+Schizotypal personality disorder|Odd behavior, magical thinking, ideas of reference.
+Schizoid personality disorder|Detached without odd beliefs.
+Schizophrenia|Needs psychotic symptoms with 6 months of illness.
+Delusional disorder|Needs a fixed delusion.
+
+Diseases
+A 20-year-old has patchy scalp hair loss with hairs of different lengths. She admits pulling them and has tried to stop. Most likely diagnosis?
+Trichotillomania|Recurrent pulling with failed attempts to stop.
+Excoriation disorder|Skin picking.
+Body dysmorphic disorder|Preoccupation with perceived flaws.
+Obsessive-compulsive disorder|Rituals answer obsessions.
+
+Diseases
+A 27-year-old has had 3 cosmetic consultations for a nose that appears normal and spends hours checking it. Most likely diagnosis?
+Body dysmorphic disorder|Preoccupation with a slight or imagined flaw.
+Social anxiety disorder|Fear of acting embarrassingly.
+Illness anxiety disorder|Fear of serious disease.
+Delusional disorder|The preoccupation with appearance fits the specific diagnosis.
+
+Diseases
+A 50-year-old snoring man with obesity has morning fatigue and hypertension. His wife sees pauses in breathing with continued chest effort. Most likely diagnosis?
+Sleep apnea|Obstructive pattern: effort continues against a blocked airway.
+Narcolepsy|Sleep attacks and cataplexy.
+Primary hypersomnia|Excludes another cause of sleepiness.
+Primary insomnia|Trouble initiating or keeping sleep.
+
+Concepts
+A man in the emergency department has respiratory rate 6, pinpoint pupils and is barely arousable. What best explains this?
+Opioids|Respiratory depression with miosis.
+Sedatives|Depression without typical miosis.
+Alcohol intoxication and withdrawal|Slurring and ataxia, without pinpoint pupils.
+Inhalants|Rash, nystagmus, short action.
+
+Concepts
+A combative 19-year-old has vertical nystagmus, ataxia and fever. Which substance group fits best?
+PCP and LSD|PCP causes violence and nystagmus.
+Amphetamines and cocaine|Mydriasis without typical vertical nystagmus.
+Cannabis and club drugs|Red eyes, appetite, or other patterns.
+Caffeine and nicotine|Restlessness and insomnia only.
+
+Drugs
+A 55-year-old on carbamazepine for bipolar disorder has fatigue and pallor. Which monitoring addresses the most feared cause?
+Complete blood count|Detects aplastic anemia.
+Thyroid function|Key with lithium.
+Liver panel|Key with valproic acid.
+ECG alone|Can show AV block but not anemia.
+
+Diseases
+A 26-year-old is admitted after 9 days without sleep, spending his savings, speaking rapidly and claiming he will run the country. He has never been depressed. Most likely diagnosis?
+Bipolar I disorder|A manic episode is enough; depression is not required.
+Bipolar II disorder|Hypomania only, with a depressive episode.
+Cyclothymic disorder|Stays below full episode criteria.
+Schizoaffective disorder|Needs psychosis without mood symptoms for 2 weeks.
+
+Diseases
+A 30-year-old has had 3 years of alternating mild high-energy periods and mild low periods, never meeting full episode criteria. Most likely diagnosis?
+Cyclothymic disorder|At least 2 years of subthreshold swings.
+Bipolar II disorder|Requires hypomania and a major depressive episode.
+Persistent depressive disorder (dysthymia)|No hypomanic symptoms.
+Borderline personality disorder|Unstable relationships and emptiness dominate.
+
+Diseases
+Two months after a divorce, a 41-year-old is tearful and struggling at work but has only 3 depressive symptoms. Most likely diagnosis?
+Adjustment disorder|Within 3 months of a stressor, not meeting another disorder.
+Major depressive disorder|Needs 5 symptoms.
+Persistent depressive disorder (dysthymia)|Needs over 2 years.
+Acute stress disorder|Needs a life-threatening trauma.
+
+Diseases
+A 19-year-old avoids class presentations and parties for a year, fearing he will embarrass himself. Most likely diagnosis?
+Social anxiety disorder|Fear of scrutiny for 6 months or more.
+Avoidant personality disorder|Pervasive inadequacy and rejection sensitivity across life.
+Agoraphobia|Fear that escape or help is hard.
+Specific phobia|Fear of a particular object or situation.
+
+Diseases
+A 44-year-old attends the clinic often, convinced she has cancer despite normal tests. For a year she has checked her body daily but has no real symptoms. Most likely diagnosis?
+Illness anxiety disorder|Fear of disease with few or no symptoms.
+Somatic symptom disorder|Distressing symptoms are central.
+Conversion disorder|Neurologic deficit.
+Factitious disorder|Symptoms are deliberately produced.
+
+Diseases
+A 35-year-old dresses provocatively, speaks dramatically and becomes tearful when attention shifts away. Most likely diagnosis?
+Histrionic personality disorder|Theatrical attention seeking.
+Borderline personality disorder|Emptiness, self-harm risk and splitting.
+Narcissistic personality disorder|Seeks admiration with grandiosity.
+Dependent personality disorder|Submissive and clinging.
+
+Diseases
+A 50-year-old refuses to share history, believes coworkers plot to harm him and holds grudges, as he has all adult life. He has no psychosis. Most likely diagnosis?
+Paranoid personality disorder|Lifelong distrust.
+Delusional disorder|A fixed delusion with otherwise intact function.
+Schizoid personality disorder|Detached, not suspicious.
+Schizotypal personality disorder|Odd and magical thinking.
+
+Diseases
+An 8-year-old of normal intelligence reads far below grade level, while math and self-care are normal. Most likely diagnosis?
+Specific learning disorder|One academic skill below expected ability.
+Intellectual disability|Global intellectual and adaptive deficits.
+ADHD|Inattention across settings.
+Autism spectrum disorder|Social and repetitive behavior deficits.
+
+Drugs
+A 6-year-old has persistent bedwetting and medication is being considered. Which drug group on your pages includes an agent used for enuresis?
+Tricyclic antidepressants|Imipramine is listed for enuresis.
+SSRIs for depression|Not listed for enuresis.
+MAO inhibitors|Used for atypical depression.
+SNRIs for depression and pain|Used for mood and neuropathic pain.
+
+Concepts
+A man with lung disease says smoking is fine because his grandfather smoked and lived to 95. Which defense?
+Rationalization|A logical-sounding excuse.
+Denial|Would refuse to accept the disease exists.
+Intellectualization|Uses detached facts to avoid emotion.
+Projection|Assigns his impulse to others.
+
+Diseases
+A 7-year-old has been restless and inattentive at home and school for 10 months, interrupting and leaving his seat. Hearing and vision are normal. Most likely diagnosis?
+ADHD|Symptoms in 2 settings for 6 months, before age 12.
+Oppositional defiant disorder|Defiance toward authority is the core.
+Specific learning disorder|Limited to an academic skill.
+Autism spectrum disorder|Social deficits and repetitive behavior.
+
+Diseases
+A 6-year-old boy has developmental delay, a long face, large everted ears and a prominent jaw. His maternal uncle is similar. Most likely diagnosis?
+Fragile X syndrome|Most common inherited intellectual disability, with these features.
+Rett syndrome|Regression with hand wringing, mostly girls.
+Autism spectrum disorder|May coexist but does not explain the features.
+Specific learning disorder|Does not cause global delay.
+
+Diseases
+A 58-year-old cannot discard newspapers or containers. Her hallways are blocked and throwing items out causes distress. Most likely diagnosis?
+Hoarding disorder|Difficulty discarding regardless of value.
+Obsessive-compulsive personality disorder|Rigid perfectionism dominates.
+Obsessive-compulsive disorder|Obsessions with neutralizing rituals.
+Dementia|Would show cognitive decline.
+
+Diseases
+A 23-year-old repeatedly steals cheap items she does not need and can easily afford. Most likely diagnosis?
+Kleptomania|Impulse to steal without need or financial gain.
+Antisocial personality disorder|Broad disregard for rights and laws.
+Malingering|Feigned symptoms for gain.
+Conduct disorder|Applies to a broader pattern under 18.
+
+Diseases
+A 45-year-old has abdominal pain and fatigue with frequent visits and intense worry about them, disrupting daily life. Most likely diagnosis?
+Somatic symptom disorder|Real distressing symptoms with excessive worry.
+Illness anxiety disorder|Few or no symptoms.
+Conversion disorder|Motor or sensory deficit.
+Factitious disorder|Deliberate production.
+
+Diseases
+A software developer cannot fall asleep before 3 AM but sleeps normally until late morning on weekends. Most likely diagnosis?
+Circadian rhythm sleep disorder|Delayed sleep phase.
+Primary insomnia|Sleep stays poor even on a preferred schedule.
+Primary hypersomnia|Excess sleepiness without another cause.
+Narcolepsy|Sleep attacks and cataplexy.
+
+Concepts
+A severely depressed pregnant woman refuses to eat or drink and is actively suicidal. Which treatment gives rapid response?
+ECT|Indicated for urgent severe depression, including pregnancy.
+Phototherapy|For seasonal pattern.
+Psychotherapy alone|Too slow here.
+SSRI alone|Takes weeks to work.
+
+Concepts
+A confused man with chronic alcohol use needs glucose. What must be given first?
+Thiamine|Given before glucose to prevent Wernicke encephalopathy.
+Folate|Replaced, but not the priority before glucose.
+Naltrexone|For craving.
+Haloperidol|For psychotic symptoms.
+
+Concepts
+A severely underweight patient becomes weak with arrhythmia 3 days after feeding begins. Which abnormality is most expected?
+Low phosphate|Hallmark of refeeding syndrome.
+High sodium|Not the characteristic change.
+High calcium|Linked to lithium hyperparathyroidism.
+High phosphate|Opposite of refeeding.
+
+Drugs
+A 24-year-old with bulimia nervosa and depression needs medication. Which drug must be avoided?
+Bupropion|Raises seizure risk in eating disorders.
+SSRIs for depression|Used in bulimia with psychotherapy.
+Mirtazapine|Not the contraindicated agent on your pages.
+Trazodone|Sedating, not contraindicated for this reason.
+
+Diseases
+A 68-year-old widow has had 3 weeks of anhedonia, early waking, guilt, poor appetite and poor concentration that started without a clear trigger. Most likely diagnosis?
+Major depressive disorder|At least 5 symptoms for 2 weeks, including anhedonia.
+Persistent depressive disorder (dysthymia)|Needs more than 2 years.
+Adjustment disorder|Follows a stressor without meeting full criteria.
+Dementia|Gradual global cognitive decline.
+
+Diseases
+Six weeks after delivery, a woman has low mood, poor sleep, anxiety and trouble caring for her infant. She has no delusions. Most likely diagnosis?
+Postpartum depression|Onset 1-3 months with impairment.
+Postpartum blues|Mild and early, within 2 weeks.
+Postpartum psychosis|Delusions and disorganization.
+Adjustment disorder|The postpartum diagnosis fits this picture.
+
+Diseases
+A 34-year-old cannot decide what to wear without advice, agrees with everyone and urgently seeks a new partner to care for her. Most likely diagnosis?
+Dependent personality disorder|Submissive, clingy, needs care.
+Avoidant personality disorder|Avoids people from fear of rejection.
+Borderline personality disorder|Volatile and impulsive.
+Histrionic personality disorder|Attention seeking.
+
+Diseases
+A 42-year-old's rigid lists and rules delay every project. He will not delegate and sees nothing wrong with his approach. Most likely diagnosis?
+Obsessive-compulsive personality disorder|Ego-syntonic perfectionism.
+Obsessive-compulsive disorder|Unwanted obsessions and compulsions.
+Narcissistic personality disorder|Needs admiration.
+Generalized anxiety disorder|Broad worry with physical symptoms.
+
+Diseases
+A 30-year-old with childhood trauma has memory gaps, and others describe her acting as distinct people with different names. Most likely diagnosis?
+Dissociative identity disorder|Two or more identities with recall gaps.
+Dissociative amnesia|Memory loss without distinct identities.
+Borderline personality disorder|Associated, but not separate identities.
+Schizophrenia|Psychosis, not multiple identities.
+
+Drugs
+After a tricyclic overdose, a patient has a QRS of 130 ms and hypotension. Best treatment?
+Sodium bicarbonate|For QRS over 100 ms, hypotension or ventricular arrhythmia.
+Naloxone|Reverses opioids.
+Dantrolene|For neuroleptic malignant syndrome.
+Benztropine|For dystonia.
+
+Drugs
+A patient on lithium has ataxia and slurred speech after days of vomiting. Which finding best confirms toxicity?
+Serum level above 1.5|Toxic range.
+Serum level of 0.9|Within the therapeutic range.
+Low neutrophil count|Concern with clozapine.
+High AST to ALT ratio|Suggests alcohol use.
+
+Concepts
+A man has used a substance in a way that meets 5 of 11 criteria in the past year. How severe is the disorder?
+Moderate|4 to 5 criteria.
+Mild|2 to 3 criteria.
+Severe|6 or more.
+No disorder|Only 2 criteria are needed for diagnosis.
+
+Concepts
+A teenager at a dance party has bruxism, hyperthermia and low sodium. Which substance?
+MDMA|This triad fits ecstasy.
+GHB|Hypotension and slow heart rate.
+Cannabis|Red eyes and appetite.
+PCP|Violence and nystagmus.
+
+Diseases
+A 10-year-old scores low on reasoning and problem-solving tests and needs help with hygiene and social tasks. Delays were evident early in childhood. Most likely diagnosis?
+Intellectual disability|Intellectual and adaptive deficits with developmental onset.
+Specific learning disorder|One academic skill, with normal intelligence.
+Autism spectrum disorder|Requires social deficits and repetitive behavior.
+ADHD|Attention problems, not global deficits.
+
+Diseases
+A 28-year-old has refused flights for years because of intense fear of flying. She has no other fears. Most likely diagnosis?
+Specific phobia|Fear of one object or situation.
+Agoraphobia|Fear in 2 or more hard-to-escape situations.
+Social anxiety disorder|Fear of scrutiny.
+Panic disorder|Attacks are unexpected.
+
+Diseases
+A 25-year-old has many sores on her arms from picking and has repeatedly tried to stop. Medical causes of itching are excluded. Most likely diagnosis?
+Excoriation disorder|Recurrent picking with lesions.
+Trichotillomania|Hair pulling.
+Body dysmorphic disorder|Preoccupation with a perceived flaw.
+Factitious disorder|Injury to assume the sick role.
+
+Diseases
+A 26-year-old has repeatedly conned relatives and assaulted others without remorse. He was expelled at 13 for theft and cruelty. Most likely diagnosis?
+Antisocial personality disorder|Adult, with conduct disorder before 15.
+Conduct disorder|Applies under age 18.
+Narcissistic personality disorder|Grandiosity is the core.
+Borderline personality disorder|Unstable mood and relationships.
+
+Drugs
+A patient on sertraline receives an MAO inhibitor and develops fever, myoclonus and hyperreflexia. Which interaction explains this?
+Serotonin syndrome|SSRI with MAO inhibitor.
+Neuroleptic malignant syndrome|Follows antipsychotics, with rigidity.
+Hypertensive crisis from tyramine|Follows tyramine-rich food.
+Discontinuation syndrome|Follows abrupt stopping.
+
+Drugs
+A man on fluoxetine reports new erectile and orgasm problems that began with treatment. His depression is controlled. Which switch is suggested?
+Bupropion|Few sexual effects.
+SSRIs for depression|Same adverse effect.
+Tricyclic antidepressants|More adverse effects and not the suggested switch.
+MAO inhibitors|Cause sexual side effects.
+
+Concepts
+A 45-year-old with 2 months of trouble sleeping has no other illness. What is the best initial treatment?
+Sleep hygiene|First step for primary insomnia.
+Zolpidem|Short-term use after nondrug measures.
+Diphenhydramine|Also a later drug option.
+Modafinil|Promotes wakefulness.
+
+Concepts
+A 17-year-old has had distress for a year from incongruence between gender identity and assigned gender. Which statement matches your pages?
+Nonconformity alone is not a disorder|Distress and impairment define dysphoria.
+Being transgender is itself a disorder|Incorrect.
+Duration is irrelevant|Over 6 months is required.
+Comorbidities need no assessment|They should be treated.
+
+Diseases
+A 19-year-old college student has had 5 weeks of delusions and disorganized speech since final exams. She is still symptomatic today and has no mood episode or substance use. Which diagnosis applies now?
+Schizophreniform disorder|Past 1 month but under 6 months.
+Brief psychotic disorder|Limited to 1 month or less.
+Schizophrenia|Requires at least 6 months.
+Schizoaffective disorder|Requires a mood episode.
+
+Diseases
+A 40-year-old has hallucinations only during episodes of severe depression, which clear completely when his mood recovers. Most likely diagnosis?
+Major depressive disorder|Psychotic features confined to mood episodes.
+Schizoaffective disorder|Needs 2 weeks of psychosis without mood symptoms.
+Schizophrenia|Psychosis is not tied to mood episodes.
+Delusional disorder|Hallucinations and depression are not explained.
+
+Diseases
+A 33-year-old was mugged 5 weeks ago and still has flashbacks, avoids the street, feels detached and sleeps poorly. Most likely diagnosis?
+Post-traumatic stress disorder|Symptoms have passed 1 month.
+Acute stress disorder|Lasts under 1 month.
+Adjustment disorder|Does not fit life-threatening trauma with intrusions.
+Depersonalization/derealization disorder|Detachment alone does not explain the picture.
+
+Diseases
+A 25-year-old has 4 days of high energy and little sleep, is more productive than usual and needs no admission. She had a major depressive episode before. What separates this from bipolar I?
+No marked impairment|Hypomania lacks marked impairment, hospitalization and psychosis.
+Prior depression|Can occur in either type.
+Reduced sleep|Occurs in mania and hypomania.
+Her age|Does not separate the types.
+
+Diseases
+A 16-year-old defies rules for a year, and last month broke into a car and stole from it, after months of bullying and destroying property. Which diagnosis fits best?
+Conduct disorder|Serious violations of others' rights.
+Oppositional defiant disorder|No major violation of rights.
+Antisocial personality disorder|Not before age 18.
+Kleptomania|Theft here is part of a broader pattern.
+
+Drugs
+A patient on an antipsychotic has tremor, shuffling gait and cogwheel rigidity. She is afebrile. Which drug is appropriate?
+Benztropine|Treats drug-induced parkinsonism.
+Dantrolene|For neuroleptic malignant syndrome.
+Valbenazine|For tardive dyskinesia.
+Propranolol|For akathisia.
+
+Concepts
+A man with an urge to hurt people becomes a skilled boxer. Which defense?
+Sublimation|Impulse channeled into an accepted outlet.
+Altruism|Meets others' needs.
+Suppression|Deliberately sets thoughts aside.
+Displacement|Moves feelings to a safer target.
+
+Diseases
+A 72-year-old with known dementia becomes acutely confused and inattentive over one day, with fever and urinary frequency. What best explains the change?
+Delirium|Acute inattention superimposed on dementia.
+Dementia|Progresses gradually, not in a day.
+Major depressive disorder|Does not cause acute inattention with infection.
+Brief psychotic disorder|A medical cause excludes it here.
+
+Diseases
+A 31-year-old reports back pain only when discussing his lawsuit and stops limping when he thinks no one is watching. He expects a settlement. Most likely explanation?
+Malingering|Intentional feigning for external gain.
+Factitious disorder|The goal would be the sick role.
+Conversion disorder|Deficits are not intentional.
+Somatic symptom disorder|Distress is genuine.
+
+Diseases
+A 22-year-old with a BMI of 16.5 binges and then vomits several times a week and fears gaining weight. Most likely diagnosis?
+Anorexia nervosa|Low weight makes this the binge-eating/purging type.
+Bulimia nervosa|Weight is normal or high.
+Body dysmorphic disorder|Does not account for low weight and purging.
+Obsessive-compulsive disorder|Behaviors are driven by weight concerns.
+
+Diseases
+A 45-year-old has been sleepy for 3 months despite long nights. Sleep study shows no breathing events, and she has no cataplexy or short REM latency. Most likely diagnosis?
+Primary hypersomnia|Excess sleepiness without another cause.
+Narcolepsy|Needs sleep attacks with supporting features.
+Sleep apnea|Breathing study is normal.
+Circadian rhythm sleep disorder|No schedule misalignment described.
+
+Drugs
+A 28-year-old with violinist stage fright has symptoms only during performances. Which drug is first line?
+Propranolol|Performance-only social anxiety.
+Buspirone|Second line for GAD and social phobia.
+Benzodiazepines|Second line here.
+SSRIs for anxiety|Later option for this subtype.
+
+Drugs
+A man found unresponsive with pinpoint pupils wakes after treatment but becomes drowsy again an hour later. Why?
+Naloxone is short acting|Repeat doses may be needed.
+Naltrexone was given too early|It is not the acute reversal agent.
+Buprenorphine wore off|It treats withdrawal and craving.
+Methadone reverses opioids|It is an opioid, not a reversal agent.
+
+Concepts
+A patient calmly recites survival statistics about his new cancer and shows no emotion. Which defense?
+Intellectualization|Facts and logic avoid feelings.
+Rationalization|Excuses unacceptable behavior.
+Denial|Would reject the diagnosis.
+Suppression|Intentionally postpones thoughts.
+
+Diseases
+A 29-year-old has wanted friends all his life but stays quiet at work, sure others find him inferior. He holds no odd beliefs. What best separates this from schizoid personality disorder?
+He wants relationships|Avoidant patients long for contact but fear rejection.
+He is quiet|Both may seem withdrawn.
+His age|Does not separate them.
+He has a job|Either may work.
+
+Diseases
+A 6-year-old speaks freely at home but has said nothing in social settings such as school for several months. Social interest and play are otherwise normal. Most likely explanation?
+Selective mutism|Refusal to speak only in social situations.
+Autism spectrum disorder|Deficits appear across settings.
+Intellectual disability|Does not depend on the setting.
+Separation anxiety disorder|Centers on fear of leaving an attachment figure.
+
+Diseases
+A 40-year-old believes a celebrity loves her, but speech is organized, there are no hallucinations and she works normally. Which finding would argue against delusional disorder?
+Prominent auditory hallucinations|Hallucinations point to another psychotic disorder.
+Duration of 3 months|At least 1 month is required.
+Intact job performance|Expected in delusional disorder.
+A single erotomanic belief|A recognized subtype.
+
+Drugs
+A 62-year-old with severe Alzheimer disease already takes donepezil. Which drug is added?
+Memantine|NMDA antagonist for moderate to severe disease.
+Rivastigmine|Another cholinesterase inhibitor.
+Galantamine|Same class as donepezil.
+Lorazepam|Worsens confusion.
+
+Drugs
+A patient with tics needs a dopamine-targeting drug but fears tardive dyskinesia. Which is preferred?
+Tetrabenazine|Depletes dopamine without causing tardive dyskinesia.
+Pimozide|A blocker.
+Risperidone|A blocker.
+Haloperidol|A typical blocker for refractory tics.
+
+Concepts
+A man with chest pain insists nothing is wrong and leaves the hospital to mow his lawn. Which defense?
+Denial|Refuses to accept reality.
+Suppression|Knowingly sets a concern aside for the moment.
+Rationalization|Offers a logical excuse.
+Regression|Returns to childlike behavior.
+
+Concepts
+A heavy drinker has vivid visual hallucinations 18 hours after the last drink, with normal orientation and stable vital signs. What is this?
+Alcoholic hallucinosis|12-24 hours, without delirium.
+Delirium tremens|48-96 hours with disorientation and instability.
+Wernicke encephalopathy|Confusion, eye signs and ataxia.
+Korsakoff psychosis|A memory disorder.
+
+Drugs
+A 30-year-old planning pregnancy needs an SSRI. Which one should be avoided because of fetal heart defects and pulmonary hypertension?
+Paroxetine|Linked to both on your pages.
+Sertraline|Not the agent flagged for this.
+Fluoxetine|Preferred first-line SSRI for depression.
+Citalopram|Not the agent flagged for this.
+
+Drugs
+A 26-year-old on fluoxetine will switch to phenelzine. How long should she wait after the last dose?
+5 weeks|Fluoxetine has a long half-life.
+2 weeks|Enough for other SSRIs.
+1 day|Risks serotonin syndrome.
+1 week|Too short.
+
+Drugs
+A 35-year-old starting a mood stabilizer is counseled about a 3-5% neural tube defect risk. Which drug?
+Valproic acid|Highest neural tube risk listed.
+Carbamazepine|0.5-1% risk.
+Lithium|Linked to Ebstein anomaly.
+Lamotrigine|Main concern is Stevens-Johnson syndrome.
+
+Concepts
+A woman whose father died 2 months ago has waves of grief when reminded of him, still works and has no suicidal thoughts. Best explanation?
+Normal bereavement|Grief in waves without severe impairment.
+Major depressive disorder|Needs more pervasive symptoms.
+Persistent depressive disorder|Needs over 2 years.
+Adjustment disorder|Bereavement explains this expected response.
+
+Concepts
+A patient has 3 lifetime major depressive episodes and is now in remission. How long should the antidepressant continue?
+Indefinitely|For 3 or more episodes.
+1 to 3 years|For 2 episodes.
+6 months|Minimum after a first remission.
+2 to 6 weeks|Time needed to see an effect.
+
+Concepts
+A man hears a voice when the room is silent. What is this called?
+Hallucination|Perception without a stimulus.
+Illusion|Misperceived real stimulus.
+Delusion|Fixed false belief.
+Obsession|Intrusive unwanted thought.
+
+Concepts
+A patient mistakes a coat on a hook for an intruder. What is this?
+Illusion|A real stimulus is misperceived.
+Hallucination|There is no stimulus.
+Delusion|A fixed belief, not a perception.
+Derealization|Surroundings feel unreal.
+
+Diseases
+A child has temper outbursts and constant irritability but is 4 years old. Why can disruptive mood dysregulation disorder not be diagnosed?
+Age under 6|It is not diagnosed before 6 or after 18.
+Outbursts are verbal|Verbal or physical outbursts both count.
+Irritability is constant|This is part of the criteria.
+Psychotherapy exists|Treatment does not affect diagnosis.
+
+Drugs
+A 9-year-old loses weight on methylphenidate. Which practical step is recommended?
+Give doses after meals|Limits the effect on intake.
+Remove sugar from the diet|Sugar is not considered a cause of ADHD.
+Add bupropion|A third-line alternative, not a fix for weight.
+Double the dose|Would likely worsen appetite loss.
+
+Drugs
+A patient on thioridazine needs eye follow-up. Which adverse effect is the concern?
+Retinal pigmentation|Irreversible and specific to thioridazine.
+Cataract from clozapine|Not on your pages.
+Oculogyric crisis|A dystonic reaction, not a retinal change.
+Nystagmus|Associated with PCP and inhalants.
+
+Drugs
+A patient taking buspirone is about to start another agent. Which should not be combined with it?
+MAO inhibitors|Should not be used together.
+Propranolol|No warning listed.
+Memantine|No warning listed.
+Naloxone|No warning listed.
+
+Concepts
+A patient on fluphenazine skips doses often. Which strategy improves adherence?
+Depot injection|Longer acting.
+Higher oral dose|Does not fix missed doses.
+Add benztropine|Treats side effects only.
+Switch to a benzodiazepine|Does not treat psychosis.
+
+Concepts
+Two sisters living together share the same fixed false belief, first held by one. What is the best initial step?
+Separate them and treat individually|Recommended for folie à deux.
+Treat them jointly only|Reinforces the shared belief.
+Start ECT for both|Not indicated.
+Confront them together|Not the recommended approach.
+
+Concepts
+A man with schizophrenia becomes mute, immobile and holds odd postures. What is the appropriate treatment?
+Benzodiazepine challenge|Used for catatonia, with ECT if needed.
+Dantrolene|For neuroleptic malignant syndrome.
+Valbenazine|For tardive dyskinesia.
+Disulfiram|For alcohol aversion.
+
+Diseases
+A 30-year-old pulls her hair, another picks her skin and a third steals trinkets. Which of these is the woman with broken hairs of uneven length on her scalp most likely to have?
+Trichotillomania|Hairs at different stages of regrowth.
+Excoriation disorder|Lesions come from skin picking.
+Kleptomania|Involves stealing.
+Body dysmorphic disorder|Involves perceived appearance flaws.
+
+Diseases
+A night-shift nurse has been sleepy at work and unable to sleep by day since changing schedules. Which diagnosis fits?
+Circadian rhythm sleep disorder|Shift-work type.
+Primary insomnia|The problem is explained by schedule misalignment.
+Narcolepsy|No cataplexy or short REM latency.
+Sleep apnea|No breathing disruption described.
+
+Drugs
+The same nurse needs a medication approved for this sleep problem. Which one?
+Modafinil|Approved for shift work sleep disorder.
+Zolpidem|A short-term insomnia drug.
+Diphenhydramine|A short-term insomnia drug.
+Trazodone|Sedating, not a wakefulness agent.
+
+Concepts
+An older woman reports painful intercourse and vaginal dryness after menopause. Which treatment fits best?
+Vaginal estrogen|Addresses low estrogen after menopause.
+Sildenafil|A PDE5 inhibitor, not for dryness.
+Switch to bupropion|For SSRI-related dysfunction.
+Medroxyprogesterone|Used for hypersexual paraphilic behavior.
+
+Concepts
+A man with severe fracture pain has a history of opioid use disorder and poor relief from NSAIDs. What is the right approach?
+Treat pain as for any patient|Past use is not a contraindication; decide together.
+Withhold all opioids|Undertreats pain.
+Give naltrexone|Would block opioid analgesia.
+Give naloxone|Reverses opioid effects.
+
+Concepts
+A patient describes a plan to end his life tonight and refuses admission. What is the next step?
+Emergency inpatient admission|Required even against his will.
+Schedule follow-up next week|Unsafe delay.
+Start an antidepressant and discharge|Does not address immediate risk.
+Accept his refusal|Safety takes priority here.
+
+Concepts
+A woman seen 48 hours after sexual assault asks about HIV protection. What applies?
+Start post-exposure prophylaxis now|Offered within 72 hours.
+Too late to treat|The window is still open.
+Wait for test results first|Delay can close the window.
+Hepatitis B vaccine covers HIV|It does not.
+
+Drugs
+An 8-year-old meets criteria for ADHD at home and school. Behavior therapy has begun and there are no contraindications. Which medication is first line?
+CNS stimulants|First line from age 6.
+Atomoxetine|Second line.
+Alpha-2 agonists (clonidine, guanfacine)|Third line.
+Bupropion and TCAs|Third line.
+
+Drugs
+A 24-year-old is acutely agitated and psychotic. Which group combines high D2 potency with more EPS than anticholinergic effects?
+High-potency typicals|Haloperidol and fluphenazine fit this profile.
+Low-potency typicals|Anticholinergic effects exceed EPS.
+Atypical antipsychotics|Fewer EPS.
+Aripiprazole|A partial agonist.
+
+Drugs
+An antipsychotic causes marked sedation, dry mouth and orthostasis with few EPS. Which group is it most likely from?
+Low-potency typicals|Chlorpromazine and thioridazine fit.
+High-potency typicals|EPS predominate.
+Aripiprazole|Not this profile.
+Antipsychotics for tics|This list includes high-potency agents.
+
+Drugs
+A 22-year-old with new schizophrenia has no special risk factors. Which group is first line?
+Atypical antipsychotics|Fewer EPS and anticholinergic effects.
+High-potency typicals|More EPS.
+Low-potency typicals|More anticholinergic effects.
+Clozapine|Reserved for resistance.
+
+Drugs
+A 40-year-old with alcohol withdrawal needs a taper. Which drug group is used?
+Benzodiazepines|Lorazepam, diazepam or chlordiazepoxide.
+Buspirone|No role in withdrawal.
+Propranolol|Does not prevent seizures.
+Sleep drugs|Not the withdrawal taper.
+
+Drugs
+A 45-year-old has both depression and neuropathic pain, and tricyclic side effects are a concern. Which group fits?
+SNRIs for depression and pain|Venlafaxine or duloxetine.
+SSRIs for depression|Not listed for neuropathic pain.
+MAO inhibitors|For atypical depression.
+Mirtazapine|Not listed for neuropathic pain.
+
+Diseases
+A boy has blinked repeatedly for 2 years with no vocal tics. Diagnosis?
+Persistent tic disorder|One tic type over 1 year.
+Tourette syndrome|Needs motor and vocal.
+ADHD|No tics.
+Obsessive-compulsive disorder|Rituals, not tics.
+
+Diseases
+A 24-year-old has 8 months of voices, persecutory delusions and social withdrawal without mood episodes. Diagnosis?
+Schizophrenia|Over 6 months.
+Schizophreniform disorder|1-6 months.
+Schizoaffective disorder|Needs mood episodes.
+Delusional disorder|No hallucinations.
+
+Diseases
+Three days after delivery a woman is weepy with shifting mood and no thoughts of harm. Diagnosis?
+Postpartum blues|Early and mild.
+Postpartum depression|1-3 months, impairing.
+Postpartum psychosis|Delusions.
+Major depressive disorder|Too brief.
+
+Diseases
+Over a year a man fails to cut down a sedative, craves it and misses work. Best category?
+Substance use disorder|At least 2 criteria in 1 year.
+Adjustment disorder|No stressor pattern.
+Major depressive disorder|Mood is not described.
+Factitious disorder|No sick role.
+
+Diseases
+A 30-year-old takes a morning drink, feels guilty and has AST twice ALT. Diagnosis?
+Alcohol use disorder|CAGE positives and lab pattern.
+Substance use disorder|Less specific than the alcohol diagnosis.
+Generalized anxiety disorder|No broad worry.
+Major depressive disorder|No mood criteria.
+
+Diseases
+For 8 months a man has had impairing urges to watch unsuspecting people undress. Category?
+Paraphilic disorders|Voyeuristic type, over 6 months.
+Sexual dysfunction|Problem of desire, arousal, orgasm or pain.
+Gender dysphoria|Identity distress.
+Kleptomania|Stealing impulse.
+
+Diseases
+For a year a teen has had distress that assigned gender does not match identity. Diagnosis?
+Gender dysphoria|Distress over 6 months.
+Body dysmorphic disorder|Perceived flaw.
+Sexual dysfunction|Sexual response problem.
+Paraphilic disorders|Atypical arousal.
+
+Diseases
+A 50-year-old has distressing loss of erections. Category?
+Sexual dysfunction|Arousal problem.
+Paraphilic disorders|Atypical arousal.
+Gender dysphoria|Identity distress.
+Illness anxiety disorder|No disease fear.
+
+Diseases
+For 2 months a woman lies awake 4 nights weekly with no other disorder. Diagnosis?
+Primary insomnia|3 times weekly for 1 month.
+Primary hypersomnia|Excess sleep.
+Circadian rhythm sleep disorder|No schedule shift.
+Sleep apnea|No breathing problem.
+
+Drugs
+Stimulants and atomoxetine have failed for ADHD. Which sedating alpha agonist group is an option?
+Alpha-2 agonists (clonidine, guanfacine)|Third line.
+CNS stimulants|Already failed.
+Atomoxetine|Already failed.
+Propranolol|A beta blocker.
+
+Drugs
+Which grouped pair includes a seizure-lowering drug and a tricyclic as third-line ADHD therapy?
+Bupropion and TCAs|Third line.
+CNS stimulants|First line.
+Atomoxetine|Second line.
+SSRIs for anxiety|Not ADHD agents.
+
+Drugs
+A tic treatment should deplete dopamine through vesicular transport. Which?
+VMAT2 inhibitor (tetrabenazine)|No tardive dyskinesia.
+Antipsychotics for tics|Block receptors.
+Alpha-2 agonists (clonidine, guanfacine)|Act on alpha-2.
+CNS stimulants|May worsen tics.
+
+Drugs
+Tics remain severe and refractory despite behavior therapy and milder drugs. Which group includes pimozide?
+Antipsychotics for tics|Typicals for refractory tics.
+VMAT2 inhibitor (tetrabenazine)|Not this group.
+Alpha-2 agonists (clonidine, guanfacine)|Less effective.
+Buspirone|Anxiolytic.
+
+Drugs
+Which class is first line for GAD, OCD and panic?
+SSRIs for anxiety|All three.
+SNRIs|Listed first line for GAD.
+Buspirone|Second line.
+Benzodiazepines|Short term.
+
+Drugs
+A first-line GAD drug raises blood pressure. Which class?
+SNRIs|Hypertension.
+SSRIs for anxiety|GI and sexual effects.
+Buspirone|Second line.
+Benzodiazepines|Sedation.
+
+Drugs
+A 30-year-old with new major depression and no special factors. Initial class?
+SSRIs for depression|Best initial treatment.
+Tricyclic antidepressants|More toxic.
+MAO inhibitors|Diet limits.
+SNRIs for depression and pain|Alternative.
+
+Drugs
+A depressed man with insomnia develops a painful prolonged erection. Cause?
+Trazodone|Priapism.
+Mirtazapine|Weight gain.
+Bupropion|Seizure risk.
+SSRIs for depression|Sexual dysfunction.
+
+Drugs
+A trigeminal neuralgia drug also stabilizes mood and can lower sodium. Which?
+Carbamazepine|ADH effect.
+Lamotrigine|Rash.
+Lithium|Diabetes insipidus.
+Valproic acid|Liver injury.
+
+Drugs
+A patient flushes and vomits after a drink while on treatment. Drug?
+Disulfiram|Aversive.
+Naltrexone|Reduces craving.
+Naloxone|Opioid reversal.
+Buspirone|No reaction.
+
+Drugs
+Respiratory rate is 5 with pinpoint pupils. Immediate drug?
+Naloxone|Acute reversal.
+Naltrexone|Relapse prevention.
+Buprenorphine and methadone|Opioids.
+Disulfiram|For alcohol.
+
+Drugs
+A patient in opioid withdrawal has strong cravings. Which treatment?
+Buprenorphine and methadone|Withdrawal and craving.
+Naloxone|Would worsen withdrawal.
+Naltrexone|Blocks, and can precipitate withdrawal.
+Disulfiram|For alcohol.
+
+Drugs
+Which group includes zolpidem and zaleplon for short-term use?
+Sleep drugs|Insomnia agents.
+Modafinil|Wakefulness.
+Benzodiazepines|Different group.
+Buspirone|Not for sleep.
+
+Concepts
+Which term means a fixed false belief?
+Delusion|Definition.
+Hallucination|Perception without stimulus.
+Illusion|Misperception.
+Obsession|Recognized intrusive thought.
+
+Concepts
+A man has voices but knows they are not real. Which is true?
+Insight is preserved, so this is not psychosis|Psychosis lacks insight.
+This proves schizophrenia|Far more criteria.
+This is a delusion|No belief described.
+This is an illusion|No real stimulus.
+
+Concepts
+Psychosis has lasted 3 weeks and resolved. Which duration category?
+Brief psychotic disorder|1 day to 1 month.
+Schizophreniform disorder|1-6 months.
+Schizophrenia|Over 6 months.
+Delusional disorder|At least 1 month.
+
+Concepts
+Which feature favors schizotypal over schizoid?
+Magical thinking|Schizotypal hallmark.
+Preferring solitude|Schizoid too.
+Restricted emotion|Schizoid.
+Fear of rejection|Avoidant.
+
+Concepts
+Mutism and posturing are severe. Which procedure helps if drugs fail?
+ECT|Treats catatonia.
+Phototherapy|Seasonal depression.
+CPAP|Sleep apnea.
+Exposure therapy|Anxiety.
+
+Concepts
+Weeks into haloperidol, a man shuffles with tremor. Term?
+Drug-induced parkinsonism|Weeks.
+Tardive dyskinesia|Months.
+Acute dystonia|Hours.
+Akathisia|Restlessness.
+
+Concepts
+Which reaction typically appears first after an antipsychotic?
+Acute dystonia|About 4 hours.
+Akinesia|About 4 days.
+Akathisia|About 4 weeks.
+Tardive dyskinesia|About 4 months.
+
+Concepts
+Initial treatment for dissociative disorders?
+Psychotherapy|First line.
+Antipsychotics|Not first line.
+ECT|Not indicated.
+Stimulants|Not indicated.
+
+Concepts
+Which points to OCPD rather than OCD?
+Behavior feels right to the patient|Ego-syntonic.
+True compulsions|OCD.
+Intrusive fears|OCD.
+Wish to stop|OCD.
+
+Concepts
+Which favors dementia over delirium?
+Gradual onset with alertness|Dementia.
+Hourly fluctuation|Delirium.
+Clouded consciousness|Delirium.
+Diffuse EEG slowing|Delirium.
+
+Concepts
+Best environmental step for delirium?
+Bright days and dim nights|Restores sleep cycle.
+Routine restraints|Avoid.
+Constant noise|Worsens.
+Bed rest only|Mobilize.
+
+Concepts
+Which is part of SIGECAPS?
+Guilt|The G.
+Grandiosity|DIG FAST.
+Flashbacks|PTSD.
+Compulsions|OCD.
+
+Concepts
+Which is part of DIG FAST?
+Flight of ideas|Mania.
+Anhedonia|Depression.
+Avolition|Schizophrenia.
+Avoidance|PTSD.
+
+Concepts
+Which feature indicates mania, not hypomania?
+Psychosis|Mania only.
+4 days of symptoms|Hypomania threshold.
+Reduced sleep|Both.
+Talkativeness|Both.
+
+Concepts
+Severe acute mania. Best regimen?
+Stabilizer plus antipsychotic|Severe mania.
+Antidepressant alone|Worsens mania.
+Psychotherapy alone|Insufficient.
+Buspirone|Anxiolytic.
+
+Concepts
+Which medical cause should be checked in new depression?
+Hypothyroidism|On the differential.
+Sleep hygiene|Not a cause.
+Myopia|Unrelated.
+Tinea capitis|Unrelated.
+
+Concepts
+Which describes personality disorders in general?
+Ego-syntonic and enduring|Core traits.
+Sudden onset|Stable pattern.
+Drugs are first line|Psychotherapy is.
+No impairment|Impairment required.
+
+Concepts
+A man forgets nothing but acts like a child, throwing tantrums when ill. Defense?
+Regression|Earlier stage.
+Denial|Rejects reality.
+Displacement|Shifts target.
+Sublimation|Mature.
+
+Concepts
+A woman hostile to a rival insists the rival hates her. Defense?
+Projection|Own impulse attributed outward.
+Reaction formation|Opposite behavior.
+Splitting|All good or bad.
+Rationalization|Excuse.
+
+Concepts
+A student decides not to think about results until after today's shift. Defense?
+Suppression|Intentional, mature.
+Denial|Rejects reality.
+Displacement|Shifts target.
+Acting out|Action.
+
+Concepts
+Which finding is expected 6-24 hours after the last drink?
+Tremor and anxiety|Early withdrawal.
+Delirium tremens|48-96 hours.
+Pinpoint pupils|Opioids.
+Stupor from intoxication|While drinking.
+
+Concepts
+Which drug group anchors alcohol withdrawal care?
+Benzodiazepine taper|Standard.
+Pure beta blocker|Not the anchor.
+Disulfiram|Aversion.
+Naltrexone|Craving.
+
+Concepts
+Which withdrawal can cause cardiovascular collapse?
+Barbiturates|Life-threatening.
+Opioids|Not typically.
+Cannabis|Mild.
+Caffeine|Mild.
+
+Concepts
+A teen has a perioral rash, nystagmus and slurring. Substance?
+Inhalants|Perioral rash.
+Cannabis|Red eyes.
+Nicotine|Restlessness.
+Opioids|Miosis.
+
+Concepts
+Dilated pupils, chest pain and a perforated septum suggest?
+Cocaine|Septal damage.
+Opioids|Miosis.
+Cannabis|Red eyes.
+GHB|Hypotension.
+
+Concepts
+Headache and lethargy after stopping daily drinks of coffee suggest?
+Caffeine withdrawal|Typical.
+Nicotine withdrawal|Craving, weight gain.
+Alcohol withdrawal|Tremor, seizures.
+Opioid withdrawal|Yawning, diarrhea.
+
+Concepts
+Prolonged psychosis with a negative routine urine screen suggests?
+Bath salts|Often missed.
+Cannabis|Screened.
+Cocaine|Crash follows.
+Opioids|Sedation.
+
+Concepts
+Which requires more than 1 month of symptoms?
+PTSD|Over 1 month.
+Acute stress disorder|Under 1 month.
+Brief psychotic disorder|Under 1 month.
+Manic episode|1 week.
+
+Concepts
+Which heart finding is an eating disorder complication?
+Prolonged QT|Listed.
+Short PR|Not listed.
+Dextrocardia|Unrelated.
+Aortic coarctation|Unrelated.
+
+Concepts
+Which sexual change is expected in aging men?
+Longer refractory period|Expected.
+Loss of all interest|Interest persists.
+Stronger orgasm|Weaker.
+Less stimulation needed|More needed.
+
+Concepts
+A partner answers every question for a woman with unexplained bruises. Next step?
+Interview her alone|Screen safety.
+Ask the partner to explain|Unsafe.
+Discharge|Misses abuse.
+Confront them together|Raises risk.
+
+Concepts
+Which belongs in the initial sexual assault evaluation?
+Pregnancy test|Listed.
+Routine head CT for all|Not listed.
+Polysomnography|Sleep study.
+Psychiatric admission for all|Not required.
+
+Concepts
+Per your book, which antibiotics give assault prophylaxis?
+Ceftriaxone plus azithromycin|Book regimen; CDC now uses doxycycline.
+Penicillin alone|Inadequate.
+Vancomycin|Not used.
+Acyclovir alone|Antiviral.
+
+Concepts
+Which lowers suicide risk?
+Pregnancy|Protective.
+Prior attempt|Strongest risk.
+Male sex|Risk.
+Substance use|Risk.`);
+let mode='Flashcards',cat='Diseases',deck,i,flip,score,ans,tries,won,deck0;
+const $=id=>document.getElementById(id),shuf=a=>{a=[...a];for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a};
+function el(tag,text,cls,fn,p=$('view')){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;p.append(e);return e}
+function list(items,p){const u=el('ul','','',null,p);items.forEach(t=>el('li',t,'',null,u))}
+const norm=t=>t.toLowerCase().replace(/\b(personality|disorder|syndrome)s?\b/g,'').replace(/[^a-z0-9]/g,'').replace(/s$/,'');
+const EXTRA={'ADHD':'attention deficit hyperactivity disorder','Autism spectrum disorder':'autism,asd','Oppositional defiant disorder':'odd','Disruptive mood dysregulation disorder':'dmdd','Dissociative identity disorder':'did','Generalized anxiety disorder':'gad','Obsessive-compulsive disorder':'ocd','Obsessive-compulsive personality disorder':'ocpd','Post-traumatic stress disorder':'ptsd','Major depressive disorder':'mdd,depression','Intellectual disability':'intellectual developmental disorder','Trichotillomania':'hair pulling','Excoriation disorder':'skin picking','Body dysmorphic disorder':'bdd','Tricyclic antidepressants':'tca','MAO inhibitors':'maoi','Valproic acid':'valproate','CNS stimulants':'stimulant'};
+function names(n){const b=n.replace(/\(.*?\)/g,'').replace(/ for .*/,''),inside=(n.match(/\((.*?)\)/)||[])[1]||'';return[n,b,...b.split(/ and /),...inside.split(','),...(EXTRA[n]||'').split(',')].map(x=>x.trim()).filter(x=>norm(x))}
+const same=(a,b)=>names(a).some(x=>names(b).some(y=>norm(x)==norm(y)));
+function mask(t,n){names(n).join(' ').split(/[^A-Za-z]+/).filter(w=>w.length>2&&!/^(disorders?|syndrome|personality|drugs?|for|and|use|acid|pain|mood|sleep|anxiety|depression|stress)$/i.test(w)).forEach(w=>t=t.replace(new RegExp('\\b'+w+'s?\\b','gi'),'___'));return t}
+const count={};Object.values(DATA).flat().forEach(c=>c.slice(1).forEach(f=>count[f]=(count[f]||0)+1));
+const BANK=Q.map(q=>{const o=q.slice(2).map(l=>l.split('|'));return{cat:q[0],stem:q[1],right:o[0][0],wrong:o.slice(1).map(x=>x[0]),why:Object.fromEntries(o)}});
+const GROUPS=['Schizophrenia,Schizophreniform disorder,Brief psychotic disorder,Schizoaffective disorder,Delusional disorder','ADHD,Autism spectrum disorder,Rett syndrome,Fragile X syndrome,Intellectual disability,Specific learning disorder,Separation anxiety disorder','Oppositional defiant disorder,Conduct disorder,Disruptive mood dysregulation disorder,ADHD,Antisocial personality disorder','Major depressive disorder,Persistent depressive disorder (dysthymia),Adjustment disorder,Bipolar I disorder,Bipolar II disorder,Cyclothymic disorder','Postpartum blues,Postpartum depression,Postpartum psychosis','Generalized anxiety disorder,Panic disorder,Social anxiety disorder,Specific phobia,Agoraphobia','Obsessive-compulsive disorder,Obsessive-compulsive personality disorder,Body dysmorphic disorder,Hoarding disorder,Excoriation disorder,Trichotillomania','Post-traumatic stress disorder,Acute stress disorder,Adjustment disorder','Paranoid personality disorder,Schizoid personality disorder,Schizotypal personality disorder,Avoidant personality disorder,Dependent personality disorder','Borderline personality disorder,Histrionic personality disorder,Narcissistic personality disorder,Antisocial personality disorder','Somatic symptom disorder,Illness anxiety disorder,Conversion disorder,Factitious disorder,Malingering','Primary insomnia,Primary hypersomnia,Narcolepsy,Sleep apnea,Circadian rhythm sleep disorder','High-potency typicals,Low-potency typicals,Atypical antipsychotics,Aripiprazole,Clozapine','SSRIs for depression,Bupropion,Mirtazapine,Trazodone,SNRIs for depression and pain,Tricyclic antidepressants,MAO inhibitors','Lithium,Lamotrigine,Carbamazepine,Valproic acid','Acute dystonia,Akathisia,Drug-induced parkinsonism,Tardive dyskinesia,Neuroleptic malignant syndrome','Delirium,Dementia','Dissociative identity disorder,Depersonalization/derealization disorder,Dissociative amnesia','Tourette syndrome,Persistent tic disorder','Anorexia nervosa,Bulimia nervosa,Body dysmorphic disorder','Trichotillomania,Excoriation disorder,Kleptomania','CNS stimulants,Atomoxetine,Alpha-2 agonists (clonidine, guanfacine),Bupropion and TCAs','VMAT2 inhibitor (tetrabenazine),Antipsychotics for tics,Alpha-2 agonists (clonidine, guanfacine)','Buspirone,Benzodiazepines,Propranolol,SSRIs for anxiety,SNRIs','Cholinesterase inhibitors,Memantine','Naltrexone,Disulfiram,Naloxone,Buprenorphine and methadone','Sleep drugs,Modafinil,Trazodone,Benzodiazepines','Immature defenses 1,Immature defenses 2,Mature defenses','Alcohol intoxication and withdrawal,Opioids,Sedatives,Inhalants','Amphetamines and cocaine,Caffeine and nicotine,PCP and LSD,Cannabis and club drugs','SIGECAPS,DIG FAST,Mania versus hypomania,Depression differential','Psychotic disorder durations,Symptom durations,Psychosis versus schizophrenia,Delusion, hallucination, illusion','Abuse,Sexual assault evaluation,Sexual assault prophylaxis (per book)'].map(g=>g.split(','));
+function near(k,n){const all=DATA[k].map(c=>c[0]).filter(x=>!same(x,n)),g=GROUPS.filter(g=>g.includes(n)).flat();return[...new Set([...shuf(all.filter(x=>g.includes(x))),...shuf(all)])].slice(0,3)}
+for(const k in DATA)DATA[k].forEach(c=>shuf(c.slice(1).filter(f=>f.length>20&&count[f]==1)).slice(0,10).forEach(f=>BANK.push({cat:k,item:c[0],stem:'Which '+{Diseases:'disorder',Drugs:'drug or drug group',Concepts:'concept'}[k]+' does this describe? “'+mask(f,c[0])+'”',right:c[0]})));
+function tabs(id,l,val,set){$(id).textContent='';l.forEach(x=>el('button',x,'',()=>{set(x);start()},$(id)).setAttribute('aria-pressed',x==val))}
+function start(){tabs('mode',['Flashcards','Quiz','Guess it'],mode,x=>mode=x);const cats=mode=='Guess it'?['Diseases','Drugs']:mode=='Quiz'?['All',...Object.keys(DATA)]:Object.keys(DATA);if(!cats.includes(cat))cat='Diseases';tabs('cat',cats,cat,x=>cat=x);
+ i=0;score=0;flip=false;if(mode=='Guess it')return round();deck=mode=='Quiz'?shuf(BANK.filter(q=>q.why&&(cat=='All'||q.cat==cat))).slice(0,20):shuf(DATA[cat]);draw()}
+function draw(){$('view').textContent='';
+ if(mode=='Flashcards'){const c=deck[i],card=el('div','','card flash');el('h2',c[0],'',null,card);if(flip)list(c.slice(1),card);
+  const r=el('div','','row'),go=n=>()=>move(n,card);el('button','Previous','',go(-1),r);el('button','Flip card','',turn,r);el('button','Next card','',go(1),r);
+  let x0=null,y0,dx=0;card.onclick=turn;card.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0};
+  card.ontouchmove=e=>{if(x0===null||turning)return;const x=e.touches[0].clientX-x0;if(Math.abs(x)<10||Math.abs(x)<Math.abs(e.touches[0].clientY-y0))return;dx=x;card.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`};
+  card.ontouchcancel=()=>{x0=null;card.style.transform=''};
+  card.ontouchend=e=>{if(x0===null)return;x0=null;if(dx)e.preventDefault();if(Math.abs(dx)>60)move(dx<0?1:-1,card,dx);else card.style.transform=''};el('p',`${i+1} of ${deck.length}`);return}
+ if(i>=deck.length){el('h2',`You scored ${score} of ${deck.length}.`);el('button','New random set','',start);return}
+ const q=deck[i];el('p',`Question ${i+1} of ${deck.length}`);el('h3',q.stem);let done=false;
+ const wrong=q.wrong||near(q.cat,q.item),opts=[q.right,...wrong];
+ const why=o=>q.why?q.why[o]:DATA[q.cat].find(c=>c[0]==o).slice(1,3).map(f=>f).join('. ')+'.';
+ const bs=shuf(opts).map(o=>el('button',o,'opt',e=>{if(done)return;done=true;if(o==q.right)score++;else e.target.className='opt bad';bs.find(b=>b.textContent==q.right).className='opt ok';
+  const x=el('div','','card');bs.map(b=>b.textContent).forEach(n=>el('p',(n==q.right?'✓ Correct, ':'✗ Wrong, ')+n+': '+why(n),'',null,x));el('button','Next question','',()=>{i++;draw()})}))}
+let turning=false;
+function turn(){if(turning)return;const card=$('view').children[0],swap=()=>{flip=!flip;draw()};
+ if(!card.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return swap();
+ const at=d=>({transform:`perspective(1200px) rotateX(${d}deg)`}),time={duration:170};turning=true;
+ card.animate([at(0),at(90)],{...time,easing:'ease-in',fill:'forwards'}).onfinish=()=>{turning=false;if(!card.isConnected||mode!='Flashcards')return;swap();$('view').children[0].animate([at(-90),at(0)],{...time,easing:'ease-out'})}}
+function move(n,card,from=0){if(turning)return;const swap=()=>{i=(i+n+deck.length)%deck.length;flip=false;draw()};
+ if(!card.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return swap();
+ const at=(x,o)=>({transform:`translateX(${x}px) rotate(${x/30}deg)`,opacity:o}),w=Math.min(innerWidth,500),time={duration:190};turning=true;
+ card.animate([at(from,1),at(-n*w,0)],{...time,easing:'ease-in',fill:'forwards'}).onfinish=()=>{turning=false;if(!card.isConnected||mode!='Flashcards')return;swap();$('view').children[0].animate([at(n*w,0),at(0,1)],{...time,easing:'ease-out'})}}
+function round(){const last=ans;ans=shuf(DATA[cat].filter(x=>x!==last))[0];tries=[];won=false;game()}
+function game(){$('view').textContent='';const over=won||tries.length>=5,facts=ans.slice(1),card=el('div','','card');
+ if(!over)el('p',`Guess ${tries.length+1} of 5`,'',null,card);list(over?facts:facts.slice(0,tries.length+1).map(f=>mask(f,ans[0])),card);
+ if(tries.length)el('p','Missed: '+tries.join(', '));
+ if(over)el('h3',(won?'Correct: ':'Out of guesses. The answer was ')+ans[0]);
+ else{const r=el('div','','row'),inp=el('input','','',null,r);inp.placeholder='Type your guess';inp.setAttribute('aria-label','Your guess');inp.setAttribute('autocomplete','off');inp.setAttribute('autocorrect','off');inp.setAttribute('enterkeyhint','go');
+  const go=()=>{const v=inp.value.trim();if(!norm(v))return;if(names(ans[0]).some(x=>norm(x)==norm(v)))won=true;else tries.push(v);game()};
+  inp.onkeydown=e=>{if(e.key=='Enter')go()};el('button','Guess','',go,r);
+  const box=el('div','');inp.oninput=()=>{box.textContent='';const raw=inp.value.trim().toLowerCase(),v=norm(raw);if(!v)return;
+   const hit=n=>n.toLowerCase().includes(raw)||names(n).some(x=>norm(x).includes(v)),first=n=>names(n).some(x=>norm(x).startsWith(v))?0:1;
+   DATA[cat].map(c=>c[0]).filter(n=>hit(n)&&!tries.includes(n)).sort((a,b)=>first(a)-first(b)||a.localeCompare(b)).slice(0,6).forEach(n=>el('button',n,'opt',()=>{inp.value=n;go()},box))};if(tries.length&&typeof matchMedia=='function'&&matchMedia('(pointer:fine)').matches)inp.focus()}
+ el('button','New round','',round,el('div','','row'))}
+const LINKS={'Delusion, hallucination, illusion':['Delusion','Hallucination','Illusion'],'Psychosis versus schizophrenia':['Insight is preserved, so this is not psychosis'],'Psychotic disorder durations':['Brief psychotic disorder'],'Schizotypal versus schizoid':['Magical thinking'],'Catatonia':['Benzodiazepine challenge','Mutism and posturing'],'EPS timeline (4 and A)':['Which reaction typically appears first'],'Treating dissociative disorders':['Psychotherapy'],'OCD versus OCPD':['Behavior feels right to the patient'],'Delirium versus dementia':['Gradual onset with alertness'],'Delirium management':['Bright days and dim nights'],'SIGECAPS':['Guilt'],'DIG FAST':['Flight of ideas'],'Mania versus hypomania':['Psychosis'],'Treating bipolar episodes':['Stabilizer plus antipsychotic'],'Depression differential':['Hypothyroidism','Normal bereavement'],'Personality disorders in general':['Ego-syntonic and enduring'],'Immature defenses 1':['Displacement','Denial','Intellectualization'],'Immature defenses 2':['Regression','Projection','Rationalization'],'Mature defenses':['Suppression','Sublimation','Altruism'],'Alcohol intoxication and withdrawal':['Tremor and anxiety','Alcoholic hallucinosis','Alcohol withdrawal seizure'],'Alcohol withdrawal treatment':['Benzodiazepine taper','Thiamine'],'Sedatives':['Barbiturates'],'Amphetamines and cocaine':['Cocaine'],'Caffeine and nicotine':['Caffeine withdrawal'],'Cannabis and club drugs':['Bath salts','MDMA'],'Symptom durations':['PTSD'],'Eating disorder complications':['Prolonged QT','Low phosphate'],'Sex and sleep with aging':['Longer refractory period','Vaginal estrogen'],'Sleep hygiene':['Sleep hygiene'],'Abuse':['Interview her alone'],'Sexual assault evaluation':['Pregnancy test'],'Sexual assault prophylaxis (per book)':['Ceftriaxone plus azithromycin','Start post-exposure prophylaxis now'],'Suicide risk':['Pregnancy','Previous attempt','Emergency inpatient admission']};
+function found(raw){raw=raw.trim().toLowerCase();if(raw.length<2)return[];const v=norm(raw),out=[];
+ for(const k in DATA)for(const c of DATA[k]){const r=names(c[0]).some(x=>v&&norm(x).startsWith(v))?0:c[0].toLowerCase().includes(raw)?1:c.slice(1).some(f=>f.toLowerCase().includes(raw))?2:3;if(r<3)out.push({k,c,r})}
+ return out.sort((a,b)=>a.r-b.r||a.c[0].localeCompare(b.c[0])).slice(0,8)}
+function pick(k,c){$('find').value='';$('hits').textContent='';if(mode=='Guess it')mode='Flashcards';cat=k;start();
+ if(mode=='Flashcards'){i=deck.indexOf(c);return draw()}
+ deck=shuf(BANK.filter(q=>q.cat==k&&(q.item?q.item==c[0]:q.right==c[0]||(LINKS[c[0]]||[]).some(x=>q.right==x||q.stem.startsWith(x)))));if(deck.length)return draw();
+ $('view').textContent='';el('p','No quiz questions for '+c[0]+'.');el('button','Open its flashcard','',()=>{mode='Flashcards';pick(k,c)})}
+$('find').oninput=()=>{const box=$('hits');box.textContent='';found($('find').value).forEach(h=>el('button',h.c[0]+' ('+h.k+')','opt',()=>pick(h.k,h.c),box))};
+$('find').onkeydown=e=>{if(e.key=='Enter'){const h=found($('find').value)[0];if(h)pick(h.k,h.c)}};
+start();
+</script></body></html>
